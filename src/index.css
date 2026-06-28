@@ -1,0 +1,295 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: 'Consolas', 'Courier New', ui-monospace, monospace;
+  --color-deep: #02040a;
+  --color-neon-cyan: #22d3ee;
+  --color-neon-orange: #f97316;
+  --color-neon-fuchsia: #d946ef;
+  --color-neon-green: #4ade80;
+  --color-glass: rgba(255, 255, 255, 0.03);
+  --color-glass-border: rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Boot ─── */
+@keyframes bootScan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+@keyframes neonPulse {
+  0%, 100% { box-shadow: 0 0 5px rgba(34,211,238,0.3), 0 0 20px rgba(34,211,238,0.1); }
+  50% { box-shadow: 0 0 10px rgba(34,211,238,0.6), 0 0 40px rgba(34,211,238,0.2); }
+}
+@keyframes glitch {
+  0% { clip-path: inset(40% 0 20% 0); transform: translate(-2px, 2px); }
+  2% { clip-path: inset(20% 0 50% 0); transform: translate(2px, -2px); }
+  4% { clip-path: inset(0); transform: translate(0); }
+  96% { opacity: 1; }
+  98% { opacity: 0.8; clip-path: inset(10% 0 60% 0); }
+  100% { opacity: 1; clip-path: inset(0); }
+}
+@keyframes scanline {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100px; }
+}
+@keyframes crtFlicker {
+  0% { opacity: 1; }
+  50% { opacity: 0.98; }
+  51% { opacity: 1; }
+  100% { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 0.5; }
+}
+@keyframes dataStream {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Visual Upgrade Animations ─── */
+@keyframes glitchText {
+  0% { text-shadow: 0.05em 0 0 rgba(255,0,0,0.75), -0.05em -0.025em 0 rgba(0,255,0,0.75); }
+  14% { text-shadow: 0.05em 0 0 rgba(255,0,0,0.75), -0.05em -0.025em 0 rgba(0,255,0,0.75); }
+  15% { text-shadow: -0.05em -0.025em 0 rgba(255,0,0,0.75), 0.025em 0.025em 0 rgba(0,255,0,0.75); }
+  49% { text-shadow: -0.05em -0.025em 0 rgba(255,0,0,0.75), 0.025em 0.025em 0 rgba(0,255,0,0.75); }
+  50% { text-shadow: 0.025em 0.05em 0 rgba(255,0,0,0.75), 0.05em 0 0 rgba(0,255,0,0.75); }
+  99% { text-shadow: 0.025em 0.05em 0 rgba(255,0,0,0.75), 0.05em 0 0 rgba(0,255,0,0.75); }
+  100% { text-shadow: none; }
+}
+@keyframes scannerSweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+@keyframes floatOrb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.1); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+}
+@keyframes waveform {
+  0%, 100% { transform: scaleY(0.25); }
+  25% { transform: scaleY(0.88); }
+  50% { transform: scaleY(0.5); }
+  75% { transform: scaleY(1.125); }
+}
+@keyframes borderPulse {
+  0%, 100% { border-color: rgba(34,211,238,0.2); box-shadow: 0 0 5px rgba(34,211,238,0.1); }
+  50% { border-color: rgba(34,211,238,0.5); box-shadow: 0 0 15px rgba(34,211,238,0.3); }
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+@keyframes tiltShimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes marqueeGlow {
+  0%, 100% { text-shadow: 0 0 4px rgba(34,211,238,0.3); }
+  50% { text-shadow: 0 0 20px rgba(34,211,238,0.6), 0 0 40px rgba(34,211,238,0.2); }
+}
+@keyframes cyberBtnPulse {
+  0%, 100% { box-shadow: 0 0 5px currentColor; }
+  50% { box-shadow: 0 0 20px currentColor, 0 0 40px currentColor; }
+}
+
+.animate-boot-scan { animation: bootScan 8s linear infinite; }
+.animate-neon-pulse { animation: neonPulse 2s ease-in-out infinite; }
+.animate-glitch { animation: glitch 4s ease-in-out infinite; }
+.animate-scanline { animation: scanline 8s linear infinite; background-size: 100% 4px; }
+.animate-crt { animation: crtFlicker 0.15s infinite; }
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-pulse-ring { animation: pulseRing 3s ease-in-out infinite; }
+.animate-data-stream { animation: dataStream 3s linear infinite; background-size: 200% 100%; }
+.animate-spin-slow { animation: spinSlow 8s linear infinite; }
+.animate-glitch-text { animation: glitchText 3s infinite; }
+.animate-scanner-sweep { animation: scannerSweep 2s ease-in-out infinite; }
+.animate-float-orb { animation: floatOrb 12s ease-in-out infinite; }
+.animate-waveform { animation: waveform 1.2s ease-in-out infinite; }
+.animate-border-pulse { animation: borderPulse 2s ease-in-out infinite; }
+.animate-glow-pulse { animation: glowPulse 2s ease-in-out infinite; }
+.animate-tilt-shimmer { animation: tiltShimmer 3s linear infinite; background-size: 200% 100%; }
+.animate-marquee-glow { animation: marqueeGlow 3s ease-in-out infinite; }
+.animate-cyber-btn-pulse { animation: cyberBtnPulse 2s ease-in-out infinite; }
+
+/* ─── Delay variants ─── */
+.animation-delay-100 { animation-delay: 100ms; }
+.animation-delay-200 { animation-delay: 200ms; }
+.animation-delay-300 { animation-delay: 300ms; }
+.animation-delay-500 { animation-delay: 500ms; }
+.animation-delay-1000 { animation-delay: 1000ms; }
+.animation-delay-2000 { animation-delay: 2000ms; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #02040a;
+  color: #e4e4e7;
+  font-family: 'Consolas', 'Courier New', monospace;
+  cursor: none;
+}
+
+/* Restore cursor on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  body { cursor: auto; }
+  .cursor-reticle { display: none !important; }
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+}
+
+.glass {
+  background: var(--color-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-glass-border);
+}
+.glass-hover:hover {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(34,211,238,0.2);
+}
+
+.text-shadow-neon {
+  text-shadow: 0 0 7px rgba(34,211,238,0.5), 0 0 20px rgba(34,211,238,0.2);
+}
+.text-shadow-orange {
+  text-shadow: 0 0 7px rgba(249,115,22,0.5), 0 0 20px rgba(249,115,22,0.2);
+}
+.text-shadow-green {
+  text-shadow: 0 0 7px rgba(74,222,128,0.5), 0 0 20px rgba(74,222,128,0.2);
+}
+.text-shadow-fuchsia {
+  text-shadow: 0 0 7px rgba(217,70,239,0.5), 0 0 20px rgba(217,70,239,0.2);
+}
+
+.border-glow-cyan {
+  box-shadow: inset 0 0 15px rgba(34,211,238,0.05), 0 0 15px rgba(34,211,238,0.05);
+}
+.border-glow-orange {
+  box-shadow: inset 0 0 15px rgba(249,115,22,0.05), 0 0 15px rgba(249,115,22,0.05);
+}
+
+.scrollbar-thin::-webkit-scrollbar { width: 4px; height: 4px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 2px; }
+.scrollbar-thin::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }
+
+.os-scrollbar::-webkit-scrollbar { width: 6px; }
+.os-scrollbar::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); border-radius: 3px; }
+.os-scrollbar::-webkit-scrollbar-thumb { background: rgba(34,211,238,0.2); border-radius: 3px; }
+.os-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(34,211,238,0.4); }
+
+/* Grid overlay texture */
+.grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(34,211,238,0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34,211,238,0.06) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+}
+
+/* ─── Window Boot Animation ─── */
+@keyframes scanLine {
+  0% { top: -2px; }
+  100% { top: 100%; }
+}
+@keyframes wireframeFade {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes springBounce {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.04); opacity: 1; }
+  80% { transform: scale(0.98); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes cinematicReveal {
+  0% { transform: scale(0.85) translateY(10px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+@keyframes shrinkClose {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.8); opacity: 0; }
+}
+@keyframes bootScanLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* ─── Glitch Hover ─── */
+@keyframes glitchHover {
+  0% { transform: translate(0); text-shadow: none; }
+  20% { transform: translate(-1px, 1px); text-shadow: 0.05em 0 0 rgba(255,0,0,0.5), -0.025em -0.025em 0 rgba(0,255,0,0.5); }
+  40% { transform: translate(1px, -1px); text-shadow: -0.05em -0.025em 0 rgba(255,0,0,0.5), 0.05em 0.025em 0 rgba(0,255,0,0.5); }
+  60% { transform: translate(0); text-shadow: 0.025em 0.05em 0 rgba(255,0,0,0.5), -0.05em 0 0 rgba(0,255,0,0.5); }
+  80% { transform: translate(-0.5px, 0.5px); text-shadow: -0.025em 0 0 rgba(255,0,0,0.3), 0.025em -0.025em 0 rgba(0,255,0,0.3); }
+  100% { transform: translate(0); text-shadow: none; }
+}
+
+.animate-scan-line { animation: scanLine 0.15s ease-in-out forwards; }
+.animate-wireframe { animation: wireframeFade 0.15s ease-out forwards; }
+.animate-spring-bounce { animation: springBounce 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+.animate-glitch-hover:hover { animation: glitchHover 0.4s ease-in-out; }
+
+/* ─── Holographic benchmark ─── */
+@keyframes hologramIn {
+  from { opacity: 0; transform: scale(0.8) translateY(20px); filter: blur(4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+}
+@keyframes spinFast {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes stressPulse {
+  0%, 100% { opacity: 0.03; }
+  50% { opacity: 0.08; }
+}
+
+.animate-hologram-in { animation: hologramIn 0.5s ease-out forwards; }
+.animate-spin-fast { animation: spinFast 0.4s linear infinite; }
+.animate-stress-pulse { animation: stressPulse 0.8s ease-in-out infinite; }
+
+/* Custom scrollbar with orange track */
+.scrollbar-cyber::-webkit-scrollbar { width: 5px; }
+.scrollbar-cyber::-webkit-scrollbar-track { background: #02040a; }
+.scrollbar-cyber::-webkit-scrollbar-thumb { background: rgba(249,115,22,0.3); border-radius: 3px; }
+.scrollbar-cyber::-webkit-scrollbar-thumb:hover { background: rgba(249,115,22,0.5); }
+
+/* ─── CRT Scanline Burn-in ─── */
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.025) 2px,
+    rgba(0, 0, 0, 0.025) 4px
+  );
+  mix-blend-mode: overlay;
+}
+
+/* ─── Matrix Mode ─── */
+@keyframes matrixFlash {
+  0% { background: rgba(0, 255, 65, 0.12); }
+  100% { background: transparent; }
+}
+@keyframes restoredPulse {
+  0% { opacity: 0; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+.animate-matrix-flash { animation: matrixFlash 0.6s ease-out forwards; }
+.animate-restored-pulse { animation: restoredPulse 1.5s ease-out forwards; }

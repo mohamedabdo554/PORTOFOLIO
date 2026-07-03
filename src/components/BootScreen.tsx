@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState, useRef, useCallback } from 'react'
 
 const bootMessages = [
   'BIOS: POST complete — 0x4F8A verified',
@@ -19,6 +19,10 @@ export default function BootScreen({ onComplete }: { onComplete: () => void }) {
   const onCompleteRef = useRef(onComplete)
   onCompleteRef.current = onComplete
   const [phase, setPhase] = useState<'prompt' | 'messages' | 'progress' | 'flash' | 'done'>('prompt')
+  const skipBoot = useCallback(() => {
+    setPhase('done')
+    onCompleteRef.current()
+  }, [])
   const [promptText, setPromptText] = useState('')
   const [visibleMessages, setVisibleMessages] = useState<string[]>([])
   const [progress, setProgress] = useState(0)
@@ -130,6 +134,19 @@ export default function BootScreen({ onComplete }: { onComplete: () => void }) {
       {/* Stage 4: Fade out to desktop */}
       {phase === 'done' && (
         <div className="absolute inset-0 z-20 bg-[#02040a] animate-crt" style={{ animation: 'fadeOut 0.5s ease-out forwards' }} />
+      )}
+
+      {/* Skip button — always visible until flash */}
+      {phase !== 'flash' && phase !== 'done' && (
+        <button
+          onClick={skipBoot}
+          className="absolute bottom-6 right-6 z-40 px-4 py-1.5 text-[10px] font-mono tracking-widest uppercase
+                     border border-zinc-700/50 text-zinc-500 hover:text-cyan-400 hover:border-cyan-500/30
+                     bg-zinc-900/40 hover:bg-zinc-900/80
+                     transition-all duration-300 rounded-sm"
+        >
+          Skip &gt;&gt;
+        </button>
       )}
 
       {/* Content */}

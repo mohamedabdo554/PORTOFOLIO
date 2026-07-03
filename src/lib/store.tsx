@@ -177,8 +177,9 @@ function reducer(state: AppState, action: Action): AppState {
 
 function makeInit(): AppState {
   const persisted = loadPersisted()
+  const visited = typeof localStorage !== 'undefined' && localStorage.getItem('mos_visited') === '1'
   const base: AppState = {
-    phase: 'boot',
+    phase: visited ? 'main' : 'boot',
     audioOn: false,
     stressActive: false,
     windows: [],

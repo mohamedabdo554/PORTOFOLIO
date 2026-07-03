@@ -80,6 +80,7 @@ function CyberPortfolioInner() {
   // Boot log sequence on first main phase entry
   useEffect(() => {
     if (phase !== 'main') return
+    localStorage.setItem('mos_visited', '1')
     if (sessionStorage.getItem('mos_boot_logged')) return
     sessionStorage.setItem('mos_boot_logged', '1')
     const msgs = [

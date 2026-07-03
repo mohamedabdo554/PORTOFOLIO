@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState, useRef, useCallback } from 'react'
 import { Volume2, VolumeX, Activity, Zap, Cpu, Radio, Gauge } from 'lucide-react'
 import { useStore } from '../lib/store'
 import NotificationCenter from './NotificationCenter'
@@ -102,6 +102,17 @@ export default function TopBar() {
   const fps = useSmoothFps()
   const [ping, setPing] = useState(2)
   const [hologram, setHologram] = useState(false)
+  const [cvClicked, setCvClicked] = useState(() => localStorage.getItem('mos_cv_downloaded') === '1')
+
+  const downloadCv = useCallback(() => {
+    const a = document.createElement('a')
+    a.href = '/CV.pdf'
+    a.download = 'Mohamed_Abdelkarim_CV.pdf'
+    a.click()
+    localStorage.setItem('mos_cv_downloaded', '1')
+    setCvClicked(true)
+    dispatch({ type: 'ADD_NOTIFICATION', msg: '📄 Downloading CV... Resume transfer initiated', notificationType: 'info' })
+  }, [dispatch])
 
   // Realistic ping
   useEffect(() => {
@@ -214,6 +225,19 @@ export default function TopBar() {
               <span className={`font-bold tabular-nums ${state.stressActive ? 'text-orange-400 animate-pulse' : 'text-cyan-400'}`}>{ping.toFixed(1)}</span>
               <span className="text-zinc-700">ms</span>
             </span>
+            {/* CV download — mobile */}
+            <button
+              onClick={downloadCv}
+              className={`flex items-center gap-1 px-1.5 py-0.5 rounded text-[7px] font-mono font-bold tracking-wider
+                transition-all duration-300
+                ${cvClicked
+                  ? 'text-green-500/60 border border-green-500/15'
+                  : 'text-green-400 border border-green-500/40 bg-green-500/10 animate-pulse shadow-[0_0_8px_rgba(74,222,128,0.3)] hover:shadow-[0_0_16px_rgba(74,222,128,0.5)]'
+                }`}
+              title="Download CV / Resume"
+            >
+              📄 CV
+            </button>
             <NotificationCenter />
           </div>
         </div>
@@ -268,6 +292,20 @@ export default function TopBar() {
 
           {/* Right */}
           <div className="flex items-center gap-1.5 md:gap-2.5 text-[10px] font-mono text-zinc-500">
+            {/* CV Download — always visible, green glow */}
+            <button
+              onClick={downloadCv}
+              className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-[9px] font-mono font-bold tracking-wider
+                border transition-all duration-300
+                ${cvClicked
+                  ? 'border-green-500/20 bg-green-500/5 text-green-400/70'
+                  : 'border-green-500/50 bg-green-500/15 text-green-300 shadow-[0_0_12px_rgba(74,222,128,0.25)] hover:shadow-[0_0_24px_rgba(74,222,128,0.5)] hover:bg-green-500/20 animate-pulse'
+                }`}
+              title="Download CV / Resume"
+            >
+              📄 <span className="hidden xl:inline">Download CV</span>
+            </button>
+
             <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/[0.03] border border-white/[0.04]">
               <Activity className="w-3 h-3 text-zinc-600" />
               <span className={`font-bold tabular-nums ${fps >= 59 ? 'text-green-400' : fps >= 55 ? 'text-orange-400' : 'text-red-400'}`}>

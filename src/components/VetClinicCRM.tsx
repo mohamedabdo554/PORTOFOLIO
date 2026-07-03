@@ -37,7 +37,7 @@ const initialQueue: QueueItem[] = [
   { id: 'q4', pet: 'Max', type: 'Dog', reason: 'Follow-up hip X-ray', status: 'waiting', time: '3:15 PM' },
 ]
 
-function BiometricAvatar({ name, type, active }: { name: string; type: string; active: boolean }) {
+function BiometricAvatar({ name, active }: { name: string; type: string; active: boolean }) {
   const colors = ['#22d3ee', '#f97316', '#4ade80', '#d946ef', '#fbbf24']
   const hue = colors[name.length % colors.length]
   return (
@@ -361,7 +361,7 @@ export default function VetClinicCRM({ onLog }: { onLog?: (msg: string) => void 
           )}
 
           {selectedPet && xrayMode && (
-            <div className="flex-1" ref={el => el && el.getBoundingClientRect()}>
+            <div className="flex-1" ref={el => { if (el) el.getBoundingClientRect() }}>
               <XRayView name={selectedPet.name} type={selectedPet.type} height={300} />
             </div>
           )}
@@ -374,7 +374,7 @@ export default function VetClinicCRM({ onLog }: { onLog?: (msg: string) => void 
         </div>
 
         {/* Right — Queue + Analytics */}
-        <div className="w-60 border-l border-white/[0.06] flex flex-col bg-gradient-to-l from-white/[0.01] to-transparent">
+        <div className="w-48 md:w-60 border-l border-white/[0.06] flex flex-col bg-gradient-to-l from-white/[0.01] to-transparent">
           {/* X-Ray toggle */}
           <div className="p-2 border-b border-white/[0.04]">
             <button
@@ -404,7 +404,7 @@ export default function VetClinicCRM({ onLog }: { onLog?: (msg: string) => void 
                 onDragStart={e => handleQDragStart(e, q.id)}
                 onDragOver={e => handleQDragOver(e, q.id)}
                 onDrop={handleQDrop}
-                className={`p-2 rounded-lg border text-[9px] font-mono transition-all duration-300 cursor-pointer ${
+                className={`p-2 rounded-lg border text-[9px] font-mono transition-all duration-300 cursor-pointer active:scale-[0.98] ${
                   q.status === 'emergency' ? 'border-red-500/40 bg-red-500/[0.06] shadow-[0_0_10px_rgba(239,68,68,0.08)]' :
                   q.status === 'surgery' ? 'border-purple-500/40 bg-purple-500/[0.06] shadow-[0_0_10px_rgba(168,85,247,0.08)]' :
                   q.status === 'checking' ? 'border-cyan-500/40 bg-cyan-500/[0.06] shadow-[0_0_10px_rgba(34,211,238,0.08)]' :

@@ -19,16 +19,19 @@ export default function SystemDownloader({ onLog }: { onLog?: (msg: string) => v
   const [stepIndex, setStepIndex] = useState(0)
   const [done, setDone] = useState(false)
   const started = useRef(false)
+  const rafRef = useRef<number>(0)
 
   useEffect(() => {
     if (started.current) return
     started.current = true
     onLog?.('Initiating secure CV download from Mohammed\'s CDN')
 
+    let cancelled = false
     const start = performance.now()
     const duration = 1500
 
     const tick = () => {
+      if (cancelled) return
       const elapsed = performance.now() - start
       const pct = Math.min(100, (elapsed / duration) * 100)
       setProgress(pct)
@@ -45,10 +48,11 @@ export default function SystemDownloader({ onLog }: { onLog?: (msg: string) => v
         }
       }
 
-      if (pct < 100) requestAnimationFrame(tick)
+      if (pct < 100) rafRef.current = requestAnimationFrame(tick)
     }
 
-    requestAnimationFrame(tick)
+    rafRef.current = requestAnimationFrame(tick)
+    return () => { cancelled = true; cancelAnimationFrame(rafRef.current) }
   }, [onLog, done])
 
   return (

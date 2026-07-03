@@ -8,7 +8,7 @@ interface DesktopIconProps {
   icon: LucideIcon
   label: string
   color: ColorKey
-  onOpen: () => void
+  onOpen: (iconId: string) => void
   onDragStart?: () => void
 }
 
@@ -26,38 +26,29 @@ const colorRgba: Record<ColorKey, string> = {
   fuchsia: 'rgba(217,70,239,',
 }
 
-const gradientPairs: Record<ColorKey, string> = {
-  cyan:    'from-cyan-400 via-sky-500 to-cyan-300',
-  orange:  'from-orange-400 via-amber-500 to-orange-300',
-  green:   'from-green-400 via-emerald-500 to-green-300',
-  fuchsia: 'from-fuchsia-400 via-pink-500 to-fuchsia-300',
-}
-
 const DesktopIcon = memo(function DesktopIcon({ iconId, icon: Icon, label, color = 'cyan', onOpen, onDragStart }: DesktopIconProps) {
-  const clickTimer = useRef<ReturnType<typeof setTimeout>>()
+  const clickTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [hovered, setHovered] = useState(false)
   const hex = colorValues[color]
   const rgb = colorRgba[color]
-  const grad = gradientPairs[color]
-
   const [bursts, setBursts] = useState<number[]>([])
 
   const triggerOpen = useCallback(() => {
-    onOpen()
+    onOpen(iconId || '')
     const id = Date.now() + Math.random()
     setBursts(prev => [...prev, id])
     setTimeout(() => setBursts(prev => prev.filter(b => b !== id)), 500)
-  }, [onOpen])
+  }, [onOpen, iconId])
 
   const handleClick = useCallback(() => {
     if (clickTimer.current) {
       clearTimeout(clickTimer.current)
-      clickTimer.current = undefined
+      clickTimer.current = null
       triggerOpen()
       return
     }
     clickTimer.current = setTimeout(() => {
-      clickTimer.current = undefined
+      clickTimer.current = null
       triggerOpen()
     }, 300)
   }, [triggerOpen])
@@ -116,9 +107,8 @@ const DesktopIcon = memo(function DesktopIcon({ iconId, icon: Icon, label, color
 
       {/* Icon enclosure — legendary data-chip style */}
       <div
-        className="relative"
+        className="relative w-9 h-9 md:w-11 md:h-11"
         style={{
-          width: 38, height: 38,
           animation: hovered && bursts.length === 0
             ? 'iconGlitch 3s ease-in-out infinite'
             : bursts.length > 0
@@ -187,7 +177,7 @@ const DesktopIcon = memo(function DesktopIcon({ iconId, icon: Icon, label, color
               }}
             >
               <Icon
-                className="w-full h-full transition-all duration-500"
+                className="w-4 h-4 md:w-full md:h-full transition-all duration-500"
                 style={{
                   color: hovered ? hex : `rgba(255,255,255,0.5)`,
                   filter: hovered ? `drop-shadow(0 0 6px ${rgb}0.6))` : 'none',
@@ -247,7 +237,7 @@ const DesktopIcon = memo(function DesktopIcon({ iconId, icon: Icon, label, color
 
       {/* Label */}
       <span
-        className="text-[8px] md:text-[10px] font-mono leading-snug text-center whitespace-normal break-words flex items-center justify-center transition-all duration-300 max-w-[56px] md:max-w-[72px]"
+        className="text-[7px] md:text-[10px] font-mono leading-tight text-center whitespace-normal break-words flex items-center justify-center transition-all duration-300 max-w-[52px] md:max-w-[72px]"
         style={{
           color: hovered ? hex : 'rgba(161,161,170,0.6)',
           textShadow: hovered ? `0 0 10px ${rgb}0.4)` : 'none',

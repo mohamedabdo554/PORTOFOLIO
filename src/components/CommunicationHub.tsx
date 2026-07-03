@@ -79,7 +79,7 @@ export default function CommunicationHub({ onLog }: { onLog?: (msg: string) => v
               {/* Node circle */}
               <button
                 onClick={() => handleAction(node)}
-                className="relative flex flex-col items-center gap-2 group"
+                className="relative flex flex-col items-center gap-2 group active:scale-90 transition-transform duration-150"
               >
                 <div
                   className="relative w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer"

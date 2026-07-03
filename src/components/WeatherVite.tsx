@@ -80,12 +80,12 @@ export default function WeatherVite({ onLog }: { onLog?: (msg: string) => void }
     ctx.stroke()
 
     // Precip bars
-    hourly.forEach((h, i) => {
-      if (h.precip > 10) {
+    hourly.forEach((item, i) => {
+      if (item.precip > 10) {
         const x = (i / (hourly.length - 1)) * w
-        const bh = (h.precip / 60) * 30
+        const bh = (item.precip / 60) * 30
         ctx.fillStyle = 'rgba(56,189,248,0.2)'
-        ctx.fillRect(x - 3, h - 10 - bh, 6, bh)
+        ctx.fillRect(x - 3, c.height - 10 - bh, 6, bh)
       }
     })
 
@@ -165,7 +165,7 @@ export default function WeatherVite({ onLog }: { onLog?: (msg: string) => void }
         {/* 7-day */}
         <div className="px-4 mb-3">
           <p className="text-[9px] font-mono text-zinc-600 uppercase tracking-wider mb-1.5">7-Day Forecast</p>
-          <div className="grid grid-cols-7 gap-1.5">
+          <div className="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
             {daily.map(d => (
               <div key={d.day} className="flex flex-col items-center p-2 rounded-lg bg-black/20 border border-white/[0.04]">
                 <span className="text-[9px] font-mono text-zinc-600">{d.day}</span>

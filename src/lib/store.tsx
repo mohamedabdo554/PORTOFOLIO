@@ -1,4 +1,4 @@
-import { createContext, useContext, useReducer, useEffect, useRef, type ReactNode } from 'react'
+import { createContext, useContext, useReducer, useEffect, useRef, useCallback, useMemo, useSyncExternalStore, type ReactNode } from 'react'
 
 export interface Win {
   id: string
@@ -80,7 +80,7 @@ type Action =
   | { type: 'UPDATE_WINDOW_POS'; id: string; x: number; y: number }
   | { type: 'UPDATE_WINDOW_SIZE'; id: string; w: number; h: number }
   | { type: 'SET_TERMINAL_OPEN'; v: boolean }
-  | { type: 'ADD_NOTIFICATION'; msg: string; type: Notification['type'] }
+  | { type: 'ADD_NOTIFICATION'; msg: string; notificationType: Notification['type'] }
   | { type: 'DISMISS_NOTIFICATION'; id: string }
   | { type: 'PUSH_TERMINAL_LOG'; msg: string }
   | { type: 'SET_VFS_CWD'; cwd: string }
@@ -136,7 +136,7 @@ function reducer(state: AppState, action: Action): AppState {
       return { ...state, terminalOpen: action.v }
     case 'ADD_NOTIFICATION': {
       const id = `n-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
-      return { ...state, notifications: [{ id, msg: action.msg, type: action.type, ts: Date.now() }, ...state.notifications].slice(0, 50) }
+      return { ...state, notifications: [{ id, msg: action.msg, type: action.notificationType, ts: Date.now() }, ...state.notifications].slice(0, 50) }
     }
     case 'DISMISS_NOTIFICATION':
       return { ...state, notifications: state.notifications.filter(n => n.id !== action.id) }
@@ -199,14 +199,36 @@ function makeInit(): AppState {
   return persisted ? { ...base, ...persisted } : base
 }
 
+/* ── Subscription-based store for selector access ── */
+const listenersRef = { current: new Set<() => void>() }
+let latestState: AppState = makeInit()
+
 const StoreContext = createContext<{
-  state: AppState
+  subscribe: (cb: () => void) => () => void
+  getState: () => AppState
   dispatch: React.Dispatch<Action>
 }>(null!)
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [state, dispatch] = useReducer(reducer, undefined, makeInit)
-  const persistTimer = useRef<ReturnType<typeof setTimeout>>()
+  const [state, rawDispatch] = useReducer(reducer, undefined, makeInit)
+  const persistTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const dispatchRef = useRef(rawDispatch)
+  dispatchRef.current = rawDispatch
+
+  // Keep external state in sync with every render
+  latestState = state
+
+  // Stable subscribe/getState for useSyncExternalStore
+  const subscribe = useCallback((cb: () => void) => {
+    listenersRef.current.add(cb)
+    return () => { listenersRef.current.delete(cb) }
+  }, [])
+
+  const getState = useCallback(() => latestState, [])
+
+  // Notify subscribers after commit (useEffect runs after paint)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { listenersRef.current.forEach(l => l()) })
 
   useEffect(() => {
     if (persistTimer.current) clearTimeout(persistTimer.current)
@@ -214,13 +236,32 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return () => { if (persistTimer.current) clearTimeout(persistTimer.current) }
   }, [state.windows, state.nextZ, state.terminalOpen, state.vfsCwd, state.audioOn, state.sidebarWidth, state.terminalWidth])
 
+  const ctxValue = useMemo(() => ({ subscribe, getState, dispatch: rawDispatch }), [subscribe, getState, rawDispatch])
+
   return (
-    <StoreContext.Provider value={{ state, dispatch }}>
+    <StoreContext.Provider value={ctxValue}>
       {children}
     </StoreContext.Provider>
   )
 }
 
+/** Subscribe to a slice of state — component only re-renders when selected value changes */
+export function useStoreSelector<T>(selector: (state: AppState) => T): T {
+  const { subscribe, getState } = useContext(StoreContext)
+  const selectorRef = useRef(selector)
+  selectorRef.current = selector
+  const getSnapshot = useCallback(() => selectorRef.current(getState()), [getState])
+  return useSyncExternalStore(subscribe, getSnapshot)
+}
+
+/** Legacy hook — re-renders on every state change (keep for dispatch-heavy components) */
 export function useStore() {
-  return useContext(StoreContext)
+  const ctx = useContext(StoreContext)
+  const state = useStoreSelector(s => s)
+  return { state, dispatch: ctx.dispatch }
+}
+
+/** Stable dispatch — never triggers re-render */
+export function useDispatch() {
+  return useContext(StoreContext).dispatch
 }

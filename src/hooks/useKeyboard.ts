@@ -1,14 +1,16 @@
 import { useEffect, useCallback } from 'react'
-import { useStore } from '../lib/store'
+import { useStoreSelector, useDispatch } from '../lib/store'
 
 export function useKeyboard() {
-  const { state, dispatch } = useStore()
+  const windows = useStoreSelector(s => s.windows)
+  const terminalOpen = useStoreSelector(s => s.terminalOpen)
+  const dispatch = useDispatch()
 
   const handler = useCallback((e: KeyboardEvent) => {
     // Ctrl+W: close focused window (highest z)
     if ((e.ctrlKey || e.metaKey) && e.key === 'w') {
       e.preventDefault()
-      const sorted = [...state.windows].sort((a, b) => b.z - a.z)
+      const sorted = [...windows].sort((a, b) => b.z - a.z)
       if (sorted.length > 0) {
         dispatch({ type: 'CLOSE_WINDOW', id: sorted[0].id })
       }
@@ -18,7 +20,7 @@ export function useKeyboard() {
     // Ctrl+Tab: cycle window focus
     if ((e.ctrlKey || e.metaKey) && e.key === 'Tab') {
       e.preventDefault()
-      const sorted = [...state.windows].sort((a, b) => a.z - b.z)
+      const sorted = [...windows].sort((a, b) => a.z - b.z)
       if (sorted.length > 1) {
         const focused = sorted[sorted.length - 1]
         const idx = sorted.findIndex(w => w.id === focused.id)
@@ -30,7 +32,7 @@ export function useKeyboard() {
 
     // Escape: close focused window
     if (e.key === 'Escape') {
-      const sorted = [...state.windows].sort((a, b) => b.z - a.z)
+      const sorted = [...windows].sort((a, b) => b.z - a.z)
       if (sorted.length > 0) {
         dispatch({ type: 'CLOSE_WINDOW', id: sorted[0].id })
       }
@@ -47,10 +49,10 @@ export function useKeyboard() {
     // Ctrl+` : toggle terminal
     if ((e.ctrlKey || e.metaKey) && e.key === '`') {
       e.preventDefault()
-      dispatch({ type: 'SET_TERMINAL_OPEN', v: !state.terminalOpen })
+      dispatch({ type: 'SET_TERMINAL_OPEN', v: !terminalOpen })
       return
     }
-  }, [state.windows, state.terminalOpen, dispatch])
+  }, [windows, terminalOpen, dispatch])
 
   useEffect(() => {
     document.addEventListener('keydown', handler)

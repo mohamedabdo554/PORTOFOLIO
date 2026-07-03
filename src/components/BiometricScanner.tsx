@@ -10,14 +10,14 @@ export default function BiometricScanner({ onComplete }: { onComplete: () => voi
     setPhase('scanning')
     let pos = 0
     const interval = setInterval(() => {
-      pos += 4
+      pos += 2
       setScanPos(pos)
       if (pos >= 100) {
         clearInterval(interval)
         setPhase('verified')
         setTimeout(onComplete, 1200)
       }
-    }, 30)
+    }, 60)
   }
 
   return (
@@ -29,7 +29,7 @@ export default function BiometricScanner({ onComplete }: { onComplete: () => voi
       <div
         onClick={handleInteract}
         onMouseEnter={() => phase === 'idle' && setPhase('idle')}
-        className={`relative flex flex-col items-center cursor-pointer group ${phase === 'verified' ? '' : 'hover:scale-105'} transition-transform duration-500`}
+        className={`relative flex flex-col items-center cursor-pointer group active:scale-95 ${phase === 'verified' ? '' : 'hover:scale-105'} transition-transform duration-500`}
       >
         {/* Outer holographic rings */}
         <div className="relative flex items-center justify-center w-56 h-56">

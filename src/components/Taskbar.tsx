@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { useStore } from '../lib/store'
+import { useState, memo } from 'react'
+import { useStoreSelector, useDispatch } from '../lib/store'
 import { FileText, Folder, Radio, Terminal, Cpu, Download, Grid3X3, X } from 'lucide-react'
 
 const taskIcons = [
@@ -29,14 +29,15 @@ interface StartApp {
   action?: 'terminal'
 }
 
-export default function Taskbar() {
-  const { state, dispatch } = useStore()
+const Taskbar = memo(function Taskbar() {
+  const windows = useStoreSelector(s => s.windows)
+  const terminalOpen = useStoreSelector(s => s.terminalOpen)
+  const dispatch = useDispatch()
   const [startOpen, setStartOpen] = useState(false)
-  const [activeApp, setActiveApp] = useState<string | null>(null)
 
   const openApp = (app: StartApp) => {
     if (app.action === 'terminal') {
-      dispatch({ type: 'SET_TERMINAL_OPEN', v: !state.terminalOpen })
+      dispatch({ type: 'SET_TERMINAL_OPEN', v: !terminalOpen })
     } else if (app.comp) {
       const vw = window.innerWidth
       const vh = window.innerHeight
@@ -59,7 +60,6 @@ export default function Taskbar() {
       setStartOpen(!startOpen)
       return
     }
-    setActiveApp(id)
     const compMap: Record<string, string> = {
       about: 'about',
       projects: 'project-explorer',
@@ -84,7 +84,7 @@ export default function Taskbar() {
     }
   }
 
-  const openWindows = state.windows.filter(w => !w.minimized)
+  const openWindows = windows.filter(w => !w.minimized)
 
   return (
     <>
@@ -92,7 +92,7 @@ export default function Taskbar() {
       {startOpen && (
         <div className="fixed inset-0 z-50 flex flex-col justify-end" onClick={() => setStartOpen(false)}>
           <div
-            className="w-full bg-[#02040a]/95 backdrop-blur-2xl border-t border-white/[0.06] rounded-t-2xl shadow-[0_-10px_40px_rgba(0,0,0,0.6)] p-4 pb-2"
+            className="w-full bg-gradient-to-t from-[#02040a]/95 via-[#040812]/95 to-[#02040a]/95 backdrop-blur-2xl border-t border-cyan-500/10 rounded-t-2xl shadow-[0_-10px_60px_rgba(34,211,238,0.08),0_-10px_40px_rgba(0,0,0,0.6)] p-4 pb-2"
             onClick={e => e.stopPropagation()}
             style={{ animation: 'fadeIn 0.15s ease-out' }}
           >
@@ -127,7 +127,7 @@ export default function Taskbar() {
       )}
 
       {/* Taskbar */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 md:hidden flex items-center gap-1 px-2 py-1.5 bg-[#02040a]/90 backdrop-blur-2xl border-t border-white/[0.06] safe-area-bottom overflow-x-auto scrollbar-none">
+      <div className="fixed bottom-0 left-0 right-0 z-40 md:hidden flex items-center gap-1 px-2 py-1.5 bg-gradient-to-r from-[#02040a]/95 via-[#040812]/95 to-[#02040a]/95 backdrop-blur-2xl border-t border-cyan-500/10 safe-area-bottom overflow-x-auto scrollbar-none">
         {taskIcons.map(item => {
           const compForId: Record<string, string> = { about: 'about', projects: 'project-explorer', contact: 'contact' }
           const targetComp = compForId[item.id]
@@ -156,7 +156,7 @@ export default function Taskbar() {
         })}
 
         {/* Open windows in taskbar */}
-        {state.windows.map(win => (
+        {windows.map(win => (
           <button
             key={win.id}
             onClick={() => dispatch({ type: 'FOCUS_WINDOW', id: win.id })}
@@ -173,4 +173,6 @@ export default function Taskbar() {
       </div>
     </>
   )
-}
+})
+
+export default Taskbar

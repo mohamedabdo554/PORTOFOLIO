@@ -1,5 +1,5 @@
-import { useRef, useEffect } from 'react'
-import { useStore } from '../lib/store'
+import { useRef, useEffect, memo } from 'react'
+import { useStoreSelector } from '../lib/store'
 
 const glyphs = '0123456789ABCDEF<>/{}[]|&^%#$@!?+-=*~'
 const COLORS = ['rgba(34,211,238,0.5)', 'rgba(249,115,22,0.4)', 'rgba(74,222,128,0.3)']
@@ -24,7 +24,7 @@ interface Particle {
   speed: number
 }
 
-export default function CodeRain() {
+const CodeRain = memo(function CodeRain() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const speedRef = useRef(1)
   const matrixRef = useRef(false)
@@ -33,21 +33,27 @@ export default function CodeRain() {
   const denseRef = useRef(false)
   const typeBoostRef = useRef(false)
   const particlesRef = useRef<Particle[]>([])
-  const { state } = useStore()
+  const boostTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const codeRainSpeed = useStoreSelector(s => s.codeRainSpeed)
+  const matrixMode = useStoreSelector(s => s.matrixMode)
+  const idleMode = useStoreSelector(s => s.idleMode)
 
-  useEffect(() => { speedRef.current = state.codeRainSpeed }, [state.codeRainSpeed])
+  useEffect(() => { speedRef.current = codeRainSpeed }, [codeRainSpeed])
 
   useEffect(() => {
     const handler = () => {
       typeBoostRef.current = true
-      clearTimeout((handler as any)._t)
-      ;(handler as any)._t = setTimeout(() => { typeBoostRef.current = false }, 800)
+      if (boostTimerRef.current) clearTimeout(boostTimerRef.current)
+      boostTimerRef.current = setTimeout(() => { typeBoostRef.current = false }, 800)
     }
     window.addEventListener('terminal:input', handler)
-    return () => window.removeEventListener('terminal:input', handler)
+    return () => {
+      window.removeEventListener('terminal:input', handler)
+      if (boostTimerRef.current) clearTimeout(boostTimerRef.current)
+    }
   }, [])
-  useEffect(() => { matrixRef.current = state.matrixMode }, [state.matrixMode])
-  useEffect(() => { idleRef.current = state.idleMode }, [state.idleMode])
+  useEffect(() => { matrixRef.current = matrixMode }, [matrixMode])
+  useEffect(() => { idleRef.current = idleMode }, [idleMode])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -79,10 +85,15 @@ export default function CodeRain() {
       return arr
     }
 
+    let resizeTimer: ReturnType<typeof setTimeout> | null = null
     const resize = () => {
-      canvas.width = window.innerWidth
-      canvas.height = window.innerHeight
-      dropsRef.current = initDrops(denseRef.current)
+      if (resizeTimer) return
+      resizeTimer = setTimeout(() => {
+        resizeTimer = null
+        canvas.width = window.innerWidth
+        canvas.height = window.innerHeight
+        dropsRef.current = initDrops(denseRef.current)
+      }, 150)
     }
     resize()
     window.addEventListener('resize', resize)
@@ -121,9 +132,9 @@ export default function CodeRain() {
         dropsRef.current = initDrops(isMatrix)
       }
 
+      const boosted = typeBoostRef.current
       canvas.style.opacity = isMatrix ? '0.85' : boosted ? '0.35' : '0.12'
       ctx.clearRect(0, 0, canvas.width, canvas.height)
-      const boosted = typeBoostRef.current
       const speed = speedRef.current * (boosted ? 2.5 : 1)
 
       for (const drop of dropsRef.current) {
@@ -205,8 +216,11 @@ export default function CodeRain() {
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener('resize', resize)
+      if (resizeTimer) clearTimeout(resizeTimer)
     }
   }, [])
 
-  return <canvas ref={canvasRef} className="fixed inset-0 pointer-events-none z-[2]" />
-}
+  return <canvas ref={canvasRef} className="fixed inset-0 pointer-events-none z-[2] will-change-transform" />
+})
+
+export default CodeRain

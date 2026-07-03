@@ -28,7 +28,15 @@ export function useMouseTilt(intensity = 6) {
     }
   }, [])
 
+  const lastAngleRef = useRef(0)
+
   function tick() {
+    // Skip when tab is hidden — saves CPU/battery
+    if (document.hidden) {
+      rafRef.current = requestAnimationFrame(tick)
+      return
+    }
+
     const { x: tx, y: ty } = targetRef.current
     const s = smoothRef.current
     s.x += (tx - s.x) * 0.18
@@ -44,8 +52,12 @@ export function useMouseTilt(intensity = 6) {
       el.style.setProperty('--tilt-y', `${s.y}`)
       el.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(${active ? 15 : 0}px)`
 
-      const glowAngle = Math.atan2(s.y, s.x) * (180 / Math.PI) + 90
-      el.style.borderImage = `linear-gradient(${glowAngle}deg, rgba(34,211,238,0.20), rgba(249,115,22,0.08), transparent) 1`
+      // Only recalc borderImage when angle shifts > 3deg (avoids atan2 per frame)
+      const deg = Math.atan2(s.y, s.x) * (180 / Math.PI) + 90
+      if (Math.abs(deg - lastAngleRef.current) > 3) {
+        lastAngleRef.current = deg
+        el.style.borderImage = `linear-gradient(${deg}deg, rgba(34,211,238,0.20), rgba(249,115,22,0.08), transparent) 1`
+      }
     }
 
     if (Math.abs(s.x) > 0.0005 || Math.abs(s.y) > 0.0005 || Math.abs(tx) > 0.0005 || Math.abs(ty) > 0.0005) {

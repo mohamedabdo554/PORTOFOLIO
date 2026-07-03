@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Bell, X, BellDot, Activity } from 'lucide-react'
-import { useStore } from '../lib/store'
+import { useStoreSelector, useDispatch } from '../lib/store'
 
 const typeColors: Record<string, string> = {
   info: 'text-cyan-400',
@@ -9,7 +9,8 @@ const typeColors: Record<string, string> = {
 }
 
 export default function NotificationCenter() {
-  const { state, dispatch } = useStore()
+  const notifications = useStoreSelector(s => s.notifications)
+  const dispatch = useDispatch()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -23,7 +24,7 @@ export default function NotificationCenter() {
     return () => document.removeEventListener('mousedown', handle)
   }, [])
 
-  const unread = state.notifications.length
+  const unread = notifications.length
 
   return (
     <div ref={ref} className="relative">
@@ -50,7 +51,7 @@ export default function NotificationCenter() {
             <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider">Notifications</span>
             {unread > 0 && (
               <button
-                onClick={() => { state.notifications.forEach(n => dispatch({ type: 'DISMISS_NOTIFICATION', id: n.id })) }}
+                onClick={() => { notifications.forEach(n => dispatch({ type: 'DISMISS_NOTIFICATION', id: n.id })) }}
                 className="text-[9px] font-mono text-zinc-600 hover:text-zinc-400"
               >
                 Clear all
@@ -59,13 +60,13 @@ export default function NotificationCenter() {
           </div>
 
           <div className="max-h-72 overflow-y-auto scrollbar-thin">
-            {state.notifications.length === 0 ? (
+            {notifications.length === 0 ? (
               <div className="px-4 py-8 text-center">
                 <Activity className="w-5 h-5 text-zinc-800 mx-auto mb-2" />
                 <p className="text-[10px] font-mono text-zinc-700">No notifications</p>
               </div>
             ) : (
-              state.notifications.map(n => (
+              notifications.map(n => (
                 <div key={n.id} className="flex items-start gap-2 px-3 py-2 border-b border-white/[0.03] hover:bg-white/[0.02] group">
                   <div className={`mt-0.5 ${typeColors[n.type] || 'text-zinc-500'}`}>
                     <Activity className="w-3 h-3" />
@@ -76,7 +77,7 @@ export default function NotificationCenter() {
                   </div>
                   <button
                     onClick={() => dispatch({ type: 'DISMISS_NOTIFICATION', id: n.id })}
-                    className="p-0.5 rounded opacity-0 group-hover:opacity-100 hover:bg-white/[0.06] text-zinc-600 hover:text-zinc-400 transition-all"
+                    className="p-2.5 rounded opacity-70 active:scale-90 transition-transform text-zinc-500"
                   >
                     <X className="w-2.5 h-2.5" />
                   </button>

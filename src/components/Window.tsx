@@ -85,9 +85,7 @@ const Window = memo(function Window({
       const vw = window.innerWidth
       const vh = window.innerHeight
       const so = stackedIndex.current * 12
-      const newW = Math.min(sizeRef.current.w, vw - 16)
-      const newH = Math.min(sizeRef.current.h, vh - 160)
-      setPos(p => ({ x: Math.max(4, 4 + so * 0.3), y: Math.max(50, 50 + so) }))
+      setPos(() => ({ x: Math.max(4, 4 + so * 0.3), y: Math.max(50, 50 + so) }))
       setSize(s => ({ w: Math.min(s.w, vw - 16), h: Math.min(s.h, vh - 160) }))
     }
     window.addEventListener('resize', onResize)
@@ -304,7 +302,7 @@ const Window = memo(function Window({
           backdropFilter: 'blur(15px)',
           WebkitBackdropFilter: 'blur(15px)',
           background: 'rgba(2,4,10,0.6)',
-        }}
+        } as React.CSSProperties}
         onMouseDown={() => onFocus(id)}
       >
         {/* Glow projection — visible behind translucent glass */}

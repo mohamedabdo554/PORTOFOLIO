@@ -61,10 +61,10 @@ function WaveBars() {
   )
 }
 
-function MetricRing({ value, label, color, icon, stress }: { value: number; label: string; color: string; icon: React.ReactNode; stress?: boolean }) {
+function MetricRing({ value, label: _label, color, icon: _icon, stress }: { value: number; label: string; color: string; icon: React.ReactNode; stress?: boolean }) {
   const r = 8
   const circ = 2 * Math.PI * r
-  const offset = circ - (value / 100) * circ
+
   const [animVal, setAnimVal] = useState(0)
 
   useEffect(() => {
@@ -134,7 +134,7 @@ export default function TopBar() {
       dispatch({
         type: 'ADD_NOTIFICATION',
         msg: 'BENCHMARK COMPLETE: Mohammed\'s Architecture operating at 4.2GHz Core Efficiency. 100% Scalability Confirmed.',
-        type: 'success',
+        notificationType: 'success',
       })
       dispatch({ type: 'PUSH_TERMINAL_LOG', msg: '✅ Benchmark complete — results nominal' })
       // Show holographic overlay

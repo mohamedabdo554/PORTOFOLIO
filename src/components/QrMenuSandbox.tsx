@@ -22,7 +22,6 @@ export default function QrMenuSandbox({
 }) {
   const [cart, setCart] = useState<Map<string, number>>(new Map())
   const [kitchenOrders, setKitchenOrders] = useState<{ id: string; items: { name: string; qty: number }[]; ts: Date; status: 'PREPARING' | 'READY' }[]>([])
-  const [sent, setSent] = useState(false)
   const [successFlash, setSuccessFlash] = useState(false)
 
   const addToCart = (item: OrderItem) => {
@@ -59,7 +58,6 @@ export default function QrMenuSandbox({
       },
       ...prev,
     ])
-    setSent(true)
     setSuccessFlash(true)
     setTimeout(() => setSuccessFlash(false), 3000)
 
@@ -74,7 +72,6 @@ export default function QrMenuSandbox({
   }
 
   const resetDemo = () => {
-    setSent(false)
     setKitchenOrders([])
     setCart(new Map())
   }
@@ -128,11 +125,11 @@ export default function QrMenuSandbox({
                 <p className="text-[9px] font-mono text-zinc-600">{item.category} · ${item.price.toFixed(2)}</p>
               </div>
               <div className="flex items-center gap-1.5 shrink-0">
-                <button onClick={() => removeFromCart(item.id)} className="p-0.5 rounded hover:bg-white/[0.06] text-zinc-500 hover:text-zinc-300 transition-colors">
+                <button onClick={() => removeFromCart(item.id)} className="p-2.5 rounded active:scale-90 transition-transform text-zinc-500">
                   <Minus className="w-3 h-3" />
                 </button>
                 <span className="text-[10px] font-mono text-zinc-300 w-4 text-center">{cart.get(item.id) || 0}</span>
-                <button onClick={() => addToCart(item)} className="p-0.5 rounded hover:bg-white/[0.06] text-zinc-500 hover:text-zinc-300 transition-colors">
+                <button onClick={() => addToCart(item)} className="p-2.5 rounded active:scale-90 transition-transform text-zinc-500">
                   <Plus className="w-3 h-3" />
                 </button>
               </div>

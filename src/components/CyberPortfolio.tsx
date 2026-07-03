@@ -6,16 +6,22 @@ import CodeRain from './CodeRain'
 import TopBar from './TopBar'
 import Desktop from './Desktop'
 import Taskbar from './Taskbar'
-import Cursor from './Cursor'
-import { StoreProvider, useStore } from '../lib/store'
+
+import { StoreProvider, useStoreSelector, useDispatch } from '../lib/store'
 import { useAudio, startHum, stopHum } from './AudioManager'
 import type { SoundType } from './AudioManager'
 import { useKeyboard } from '../hooks/useKeyboard'
 
 function CyberPortfolioInner() {
-  const { state, dispatch } = useStore()
-  const play = useAudio(state.audioOn)
-  const spikeTimer = useRef<ReturnType<typeof setInterval>>()
+  const phase = useStoreSelector(s => s.phase)
+  const stressActive = useStoreSelector(s => s.stressActive)
+  const cpuLoad = useStoreSelector(s => s.cpuLoad)
+  const ramUsage = useStoreSelector(s => s.ramUsage)
+  const audioOn = useStoreSelector(s => s.audioOn)
+  const matrixMode = useStoreSelector(s => s.matrixMode)
+  const dispatch = useDispatch()
+  const play = useAudio(audioOn)
+  const spikeTimer = useRef<ReturnType<typeof setInterval> | null>(null)
   const prevMatrix = useRef(false)
   useKeyboard()
 
@@ -25,27 +31,28 @@ function CyberPortfolioInner() {
   }, [])
 
   // Natural decay for cpu/ram metrics
-  const cpuRef = useRef(state.cpuLoad)
-  const ramRef = useRef(state.ramUsage)
-  cpuRef.current = state.cpuLoad
-  ramRef.current = state.ramUsage
+  const cpuRef = useRef(cpuLoad)
+  const ramRef = useRef(ramUsage)
+  cpuRef.current = cpuLoad
+  ramRef.current = ramUsage
 
   useEffect(() => {
-    if (state.phase !== 'main') return
+    if (phase !== 'main') return
     spikeTimer.current = setInterval(() => {
-      const cpuTarget = state.stressActive ? 60 + Math.random() * 30 : 10 + Math.random() * 15
-      const ramTarget = state.stressActive ? 70 + Math.random() * 20 : 40 + Math.random() * 20
+      if (document.hidden) return
+      const cpuTarget = stressActive ? 60 + Math.random() * 30 : 10 + Math.random() * 15
+      const ramTarget = stressActive ? 70 + Math.random() * 20 : 40 + Math.random() * 20
       const cpu = cpuRef.current + (cpuTarget - cpuRef.current) * 0.08
       const ram = ramRef.current + (ramTarget - ramRef.current) * 0.06
       dispatch({ type: 'SET_METRICS', cpu: Math.round(cpu * 10) / 10, ram: Math.round(ram * 10) / 10 })
     }, 500)
-    return () => clearInterval(spikeTimer.current)
-  }, [dispatch, state.stressActive, state.phase])
+    return () => { if (spikeTimer.current !== null) clearInterval(spikeTimer.current) }
+  }, [dispatch, stressActive, phase])
 
   // Stress screen flash
   const [stressFlash, setStressFlash] = useState(false)
   useEffect(() => {
-    if (!state.stressActive) return
+    if (!stressActive) return
     const flashInterval = setInterval(() => {
       setStressFlash(true)
       setTimeout(() => setStressFlash(false), 100)
@@ -54,13 +61,13 @@ function CyberPortfolioInner() {
       clearInterval(flashInterval)
       setStressFlash(false)
     }
-  }, [state.stressActive])
+  }, [stressActive])
 
   // Click ripple
   const [ripples, setRipples] = useState<{ x: number; y: number; id: number }[]>([])
   const rippledownRef = useRef(0)
   useEffect(() => {
-    if (state.phase !== 'main') return
+    if (phase !== 'main') return
     const handler = (e: MouseEvent) => {
       const id = Date.now() + (rippledownRef.current++)
       setRipples(prev => [...prev.slice(-8), { x: e.clientX, y: e.clientY, id }])
@@ -68,11 +75,11 @@ function CyberPortfolioInner() {
     }
     document.addEventListener('mousedown', handler)
     return () => document.removeEventListener('mousedown', handler)
-  }, [state.phase])
+  }, [phase])
 
   // Boot log sequence on first main phase entry
   useEffect(() => {
-    if (state.phase !== 'main') return
+    if (phase !== 'main') return
     if (sessionStorage.getItem('mos_boot_logged')) return
     sessionStorage.setItem('mos_boot_logged', '1')
     const msgs = [
@@ -87,10 +94,11 @@ function CyberPortfolioInner() {
       'SENSORS: Telemetry online — 47 pts/sec',
       'SYS: Boot complete — entering user session',
     ]
-    msgs.forEach((msg, i) => {
-      setTimeout(() => dispatch({ type: 'ADD_NOTIFICATION', msg, type: 'info' }), 600 + i * 350)
-    })
-  }, [state.phase, dispatch])
+    const bootTimers = msgs.map((msg, i) =>
+      setTimeout(() => dispatch({ type: 'ADD_NOTIFICATION', msg, notificationType: 'info' }), 600 + i * 350)
+    )
+    return () => bootTimers.forEach(clearTimeout)
+  }, [phase, dispatch])
 
   // Hologram error modal
   const [hologramError, setHologramError] = useState<{msg: string; code: string} | null>(null)
@@ -101,7 +109,7 @@ function CyberPortfolioInner() {
 
   // Auto-random system warning every 2-3min for ambiance
   useEffect(() => {
-    if (state.phase !== 'main') return
+    if (phase !== 'main') return
     const t = setInterval(() => {
       if (Math.random() < 0.35) {
         const msgs = [
@@ -115,17 +123,18 @@ function CyberPortfolioInner() {
       }
     }, 120000)
     return () => clearInterval(t)
-  }, [state.phase, showError])
+  }, [phase, showError])
 
   // Reactive desktop grid — opacity follows CPU load
+  const gridRef = useRef<HTMLElement | null>(null)
   useEffect(() => {
-    const grid = document.querySelector('.grid-overlay') as HTMLElement | null
-    if (grid) grid.style.opacity = String(0.5 + state.cpuLoad * 0.006)
-  }, [state.cpuLoad])
+    if (!gridRef.current) gridRef.current = document.querySelector('.grid-overlay') as HTMLElement | null
+    if (gridRef.current) gridRef.current.style.opacity = String(0.5 + cpuLoad * 0.006)
+  }, [cpuLoad])
 
   // Idle timer — 30s inactivity → idle screensaver mode
   useEffect(() => {
-    if (state.phase !== 'main') return
+    if (phase !== 'main') return
     let timer = setTimeout(() => dispatch({ type: 'SET_IDLE', v: true }), 30000)
     const onActivity = () => {
       dispatch({ type: 'SET_IDLE', v: false })
@@ -139,23 +148,23 @@ function CyberPortfolioInner() {
       document.removeEventListener('mousemove', onActivity)
       document.removeEventListener('touchstart', onActivity)
     }
-  }, [state.phase, dispatch])
+  }, [phase, dispatch])
 
   // Ambient digital hum (starts when desktop is loaded)
   useEffect(() => {
-    if (state.phase !== 'main') return
+    if (phase !== 'main') return
     startHum()
     return () => stopHum()
-  }, [state.phase])
+  }, [phase])
 
   // Console easter egg for devs who open DevTools
   useEffect(() => {
-    if (state.phase !== 'main') return
+    if (phase !== 'main') return
     console.log('%c⚡ MOHAMMED_OS v3.0.0', 'color:#22d3ee;font-size:16px;font-weight:bold;')
     console.log('%c> system.identity === "SENIOR_FULL_STACK_ENGINEER"', 'color:#c084fc;font-size:11px;')
     console.log('%c> system.status: "AT MAXIMUM EFFICIENCY"', 'color:#4ade80;font-size:11px;')
     console.log('%c🔒 SYSTEM ACCESS: GRANTED', 'color:#22d3ee;font-size:9px;')
-  }, [state.phase])
+  }, [phase])
 
   // Auto-system notifications every 45-60s
   const sysMessages = useRef([
@@ -171,22 +180,24 @@ function CyberPortfolioInner() {
     'POWER: 650W — 54% load, 80+ Gold efficiency',
   ])
   useEffect(() => {
-    if (state.phase !== 'main') return
+    if (phase !== 'main') return
     const schedule = () => {
       const delay = 40000 + Math.random() * 30000
       return setTimeout(() => {
-        const msg = sysMessages.current[Math.floor(Math.random() * sysMessages.current.length)]
-        dispatch({ type: 'ADD_NOTIFICATION', msg, type: 'info' })
+        if (!document.hidden) {
+          const msg = sysMessages.current[Math.floor(Math.random() * sysMessages.current.length)]
+          dispatch({ type: 'ADD_NOTIFICATION', msg, notificationType: 'info' })
+        }
         schedule()
       }, delay)
     }
     const t = schedule()
     return () => clearTimeout(t)
-  }, [state.phase, dispatch])
+  }, [phase, dispatch])
 
   // Global tactile click on any button/interactive element
   useEffect(() => {
-    if (state.phase !== 'main') return
+    if (phase !== 'main') return
     const handler = (e: MouseEvent) => {
       const target = e.target as HTMLElement
       if (target.closest('button, a, [role="button"], .cursor-magnet')) {
@@ -195,24 +206,24 @@ function CyberPortfolioInner() {
     }
     document.addEventListener('click', handler)
     return () => document.removeEventListener('click', handler)
-  }, [state.phase, play])
+  }, [phase, play])
 
   // Matrix mode → restored sound transition
   useEffect(() => {
-    if (prevMatrix.current && !state.matrixMode) {
+    if (prevMatrix.current && !matrixMode) {
       setTimeout(() => play('restored'), 200)
     }
-    prevMatrix.current = state.matrixMode
-  }, [state.matrixMode, play])
+    prevMatrix.current = matrixMode
+  }, [matrixMode, play])
 
   // Matrix mode flash overlay
   const [matrixFlash, setMatrixFlash] = useState(false)
   useEffect(() => {
-    if (!state.matrixMode) return
+    if (!matrixMode) return
     setMatrixFlash(true)
     const t = setTimeout(() => setMatrixFlash(false), 600)
     return () => clearTimeout(t)
-  }, [state.matrixMode])
+  }, [matrixMode])
 
   const handleCommand = useCallback((cmd: string) => {
     const soundMap: Record<string, SoundType> = {
@@ -228,16 +239,16 @@ function CyberPortfolioInner() {
     dispatch({ type: 'SPIKE_SYSTEM' })
   }, [play, dispatch, showError])
 
-  if (state.phase === 'boot') {
+  if (phase === 'boot') {
     return <BootScreen onComplete={() => { play('powerup'); dispatch({ type: 'SET_PHASE', phase: 'biometric' }) }} />
   }
 
-  if (state.phase === 'biometric') {
+  if (phase === 'biometric') {
     return <BiometricScanner onComplete={() => { play('success'); dispatch({ type: 'SET_PHASE', phase: 'main' }) }} />
   }
 
   return (
-    <div className={`h-screen w-screen overflow-hidden bg-[#02040a] text-zinc-100 flex flex-col relative transition-all duration-500 ${
+    <div className={`h-[100dvh] w-screen overflow-hidden bg-[#02040a] text-zinc-100 flex flex-col relative transition-all duration-500 ${
       stressFlash ? 'brightness-110 saturate-150' : ''
     }`}>
       {/* CRT Scanline burn-in overlay */}
@@ -247,7 +258,7 @@ function CyberPortfolioInner() {
       {matrixFlash && <div className="fixed inset-0 pointer-events-none z-[60] animate-matrix-flash" />}
 
       {/* Stress border glow */}
-      {state.stressActive && (
+      {stressActive && (
         <div className="fixed inset-0 pointer-events-none z-30 border-[3px] border-orange-500/20 animate-pulse" style={{ animationDuration: '0.8s' }} />
       )}
 
@@ -271,8 +282,13 @@ function CyberPortfolioInner() {
       <div className="fixed inset-0 pointer-events-none grid-overlay" style={{ zIndex: 0 }} />
       {/* Pulsing edge glow */}
       <div className="fixed inset-0 pointer-events-none" style={{ zIndex: 0, boxShadow: 'inset 0 0 100px rgba(34,211,238,0.02)', animation: 'edgePulse 8s ease-in-out infinite' }} />
+      {/* CRT scanline overlay — always visible at 5% */}
+      <div className="fixed inset-0 pointer-events-none z-[1] opacity-[0.05]" style={{
+        backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(34,211,238,0.06) 2px, rgba(34,211,238,0.06) 4px)',
+        backgroundSize: '100% 4px',
+      }} />
       {/* Stress scan lines */}
-      {state.stressActive && (
+      {stressActive && (
         <div className="fixed inset-0 pointer-events-none z-0 opacity-30" style={{
           backgroundImage: 'repeating-linear-gradient(0deg, rgba(249,115,22,0.1) 0px, transparent 2px, transparent 4px)',
           backgroundSize: '100% 4px',
@@ -291,9 +307,6 @@ function CyberPortfolioInner() {
           </div>
         </div>
       )}
-      {/* Custom cursor */}
-      <Cursor />
-      {/* Code Rain */}
       <CodeRain />
       <MatrixGrid />
       <TopBar />

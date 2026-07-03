@@ -121,10 +121,10 @@ export default function ECommerceStore({ onLog }: { onLog?: (msg: string) => voi
       </div>
 
       {/* Slide-out cart */}
-      <div className={`fixed top-0 right-0 h-full w-80 bg-[#02040a]/98 backdrop-blur-2xl border-l border-white/[0.08] shadow-2xl z-50 transition-transform duration-300 ${cartOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+      <div className={`fixed top-0 right-0 h-full w-[85vw] max-w-sm bg-[#02040a]/98 backdrop-blur-2xl border-l border-white/[0.08] shadow-2xl z-50 transition-transform duration-300 ${cartOpen ? 'translate-x-0' : 'translate-x-full'}`}>
         <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.06]">
           <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider">Cart ({itemCount})</span>
-          <button onClick={() => setCartOpen(false)} className="p-1 rounded hover:bg-white/[0.06] text-zinc-600 hover:text-zinc-300">
+          <button onClick={() => setCartOpen(false)} className="p-2.5 rounded active:scale-90 transition-transform text-zinc-600">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -144,15 +144,15 @@ export default function ECommerceStore({ onLog }: { onLog?: (msg: string) => voi
                   <p className="text-[9px] font-mono text-cyan-400">${item.product.price}</p>
                 </div>
                 <div className="flex items-center gap-1">
-                  <button onClick={() => updateQty(item.product.id, -1)} className="p-0.5 rounded hover:bg-white/[0.06] text-zinc-600 hover:text-zinc-300">
+                  <button onClick={() => updateQty(item.product.id, -1)} className="p-2.5 rounded active:scale-90 transition-transform text-zinc-600">
                     <Minus className="w-3 h-3" />
                   </button>
                   <span className="text-[10px] font-mono text-zinc-300 w-4 text-center">{item.qty}</span>
-                  <button onClick={() => updateQty(item.product.id, 1)} className="p-0.5 rounded hover:bg-white/[0.06] text-zinc-600 hover:text-zinc-300">
+                  <button onClick={() => updateQty(item.product.id, 1)} className="p-2.5 rounded active:scale-90 transition-transform text-zinc-600">
                     <Plus className="w-3 h-3" />
                   </button>
                 </div>
-                <button onClick={() => removeItem(item.product.id)} className="p-0.5 rounded hover:bg-red-500/20 text-zinc-600 hover:text-red-400">
+                <button onClick={() => removeItem(item.product.id)} className="p-2.5 rounded active:scale-90 transition-transform text-zinc-600">
                   <Trash2 className="w-3 h-3" />
                 </button>
               </div>

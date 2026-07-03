@@ -38,7 +38,7 @@ const highlights = [
 
 function useTypewriter(text: string, speed: number, delay: number) {
   const [displayed, setDisplayed] = useState('')
-  const intervalRef = useRef<ReturnType<typeof setInterval>>()
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
   useEffect(() => {
     const delayTimer = setTimeout(() => {
       let idx = 0
@@ -74,17 +74,23 @@ export default function AboutContent({ onLog }: { onLog?: (msg: string) => void 
   const [done, setDone] = useState(false)
   const [activeTimeline, setActiveTimeline] = useState(0)
   const [flipped, setFlipped] = useState(false)
+  const downloadRef = useRef<ReturnType<typeof setInterval> | null>(null)
+
+  useEffect(() => {
+    return () => { if (downloadRef.current) clearInterval(downloadRef.current) }
+  }, [])
 
   const handleDownload = () => {
     if (downloading || done) return
     setDownloading(true)
     setProgress(0)
     onLog?.('Initiating secure CV download from Mohammed\'s CDN')
-    const interval = setInterval(() => {
+    downloadRef.current = setInterval(() => {
       setProgress(p => {
         const next = p + Math.random() * 12 + 4
         if (next >= 100) {
-          clearInterval(interval)
+          if (downloadRef.current) clearInterval(downloadRef.current)
+          downloadRef.current = null
           setDownloading(false)
           setDone(true)
           onLog?.('CV downloaded successfully — CV.pdf')
@@ -176,7 +182,7 @@ export default function AboutContent({ onLog }: { onLog?: (msg: string) => void 
             {/* Flip toggle */}
             <button
               onClick={() => setFlipped(f => !f)}
-              className="absolute -bottom-[18px] right-0 z-20 w-4 h-4 md:w-5 md:h-5 rounded-full flex items-center justify-center text-[7px] md:text-[8px] font-mono cursor-pointer"
+              className="absolute -bottom-[22px] right-0 z-20 w-11 h-11 rounded-full flex items-center justify-center text-xs font-mono cursor-pointer active:scale-90 transition-transform"
               style={{
                 background: '#02040a',
                 border: '1px solid rgba(34,211,238,0.25)',

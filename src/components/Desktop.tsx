@@ -49,8 +49,8 @@ export default function Desktop({ onCommand }: { onCommand?: (cmd: string) => vo
     terminalRef.current?.pushSystemLog(msg)
   }, [dispatch])
 
-  const notify = useCallback((msg: string, type: 'info' | 'success' | 'alert' = 'info') => {
-    dispatch({ type: 'ADD_NOTIFICATION', msg, type })
+  const notify = useCallback((msg: string, notificationType: 'info' | 'success' | 'alert' = 'info') => {
+    dispatch({ type: 'ADD_NOTIFICATION', msg, notificationType })
   }, [dispatch])
 
   const openWindow = useCallback((id: string, title: string, component: string, x: number, y: number, w: number, h: number, originX?: number, originY?: number) => {
@@ -280,7 +280,6 @@ export default function Desktop({ onCommand }: { onCommand?: (cmd: string) => vo
                 label: `Open ${item.label}`,
                 icon: '',
                 action: () => {
-                  const origin = getIconOrigin(item.id)
                   openWindow(item.id, item.title, item.comp, item.x, item.y, item.w, item.h, ctxMenu.x, ctxMenu.y)
                 },
               })),

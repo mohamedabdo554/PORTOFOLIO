@@ -159,7 +159,7 @@ export default function CryptoTracker({ onLog }: { onLog?: (msg: string) => void
                     item.sentiment === 'bullish' ? 'bg-green-500' : item.sentiment === 'bearish' ? 'bg-red-500' : 'bg-zinc-600'
                   }`} />
                   <div>
-                    <p className="text-[9px] font-mono text-zinc-400 leading-tight">{item.title}</p>
+                    <p className="text-[9px] font-sans text-zinc-400 leading-tight">{item.title}</p>
                     <p className="text-[8px] font-mono text-zinc-700 mt-0.5">{item.source} · {item.time}</p>
                   </div>
                 </div>

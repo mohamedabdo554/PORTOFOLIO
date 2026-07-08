@@ -1,5 +1,6 @@
 import { useRef, useEffect, memo } from 'react'
 import { useStoreSelector } from '../lib/store'
+import { EVENT_TERMINAL_INPUT } from '../lib/constants'
 
 const glyphs = '0123456789ABCDEF<>/{}[]|&^%#$@!?+-=*~'
 const COLORS = ['rgba(34,211,238,0.5)', 'rgba(249,115,22,0.4)', 'rgba(74,222,128,0.3)']
@@ -46,9 +47,9 @@ const CodeRain = memo(function CodeRain() {
       if (boostTimerRef.current) clearTimeout(boostTimerRef.current)
       boostTimerRef.current = setTimeout(() => { typeBoostRef.current = false }, 800)
     }
-    window.addEventListener('terminal:input', handler)
+    window.addEventListener(EVENT_TERMINAL_INPUT, handler)
     return () => {
-      window.removeEventListener('terminal:input', handler)
+      window.removeEventListener(EVENT_TERMINAL_INPUT, handler)
       if (boostTimerRef.current) clearTimeout(boostTimerRef.current)
     }
   }, [])

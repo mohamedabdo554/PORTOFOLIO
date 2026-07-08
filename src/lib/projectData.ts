@@ -33,7 +33,7 @@ export const projects: Project[] = [
       'Multi-device synchronization',
       'Dual-pane customer/kitchen interface',
     ],
-    live: '#',
+    live: 'https://qrmenu.bytelogs.com',
     thumbnailEmoji: '📱',
   },
   {
@@ -71,6 +71,7 @@ export const projects: Project[] = [
       'Product category tags',
       'Responsive grid layout',
     ],
+    live: 'https://e-commerce-mauve-psi.vercel.app',
     thumbnailEmoji: '🛒',
   },
   {
@@ -89,6 +90,7 @@ export const projects: Project[] = [
       'Mock 2FA security login gate',
       'Random walk price simulation',
     ],
+    live: 'https://my-old-project-trade.vercel.app',
     thumbnailEmoji: '₿',
   },
   {
@@ -125,6 +127,7 @@ export const projects: Project[] = [
       'Performance badge display',
       'Animated weather icons',
     ],
+    live: 'https://weather-app-five-khaki-28.vercel.app',
     thumbnailEmoji: '⛅',
   },
 ]

@@ -48,7 +48,7 @@ export default function ProjectExplorer({ onOpenProject }: { onOpenProject?: (id
         <div className="flex-1 overflow-y-auto scrollbar-cyber p-4 space-y-4">
           <div>
             <h2 className="text-sm font-mono font-bold text-white">{selected.title}</h2>
-            <p className="text-[10px] font-mono text-cyan-400/80 mt-0.5">{selected.tagline}</p>
+            <p className="text-[10px] font-sans text-cyan-400/80 mt-0.5">{selected.tagline}</p>
           </div>
 
           <div className="flex flex-wrap gap-1.5">
@@ -59,13 +59,13 @@ export default function ProjectExplorer({ onOpenProject }: { onOpenProject?: (id
             ))}
           </div>
 
-          <p className="text-[11px] font-mono text-zinc-400 leading-relaxed">{selected.description}</p>
+          <p className="text-[11px] font-sans text-zinc-400 leading-relaxed">{selected.description}</p>
 
           <div>
             <p className="text-[9px] font-mono text-zinc-600 uppercase tracking-wider mb-2">Key Features</p>
             <div className="space-y-1.5">
               {selected.features.map((f, i) => (
-                <p key={i} className="text-[10px] font-mono text-zinc-500 flex items-start gap-2">
+                <p key={i} className="text-[10px] font-sans text-zinc-500 flex items-start gap-2">
                   <ChevronRight className="w-3 h-3 text-cyan-500/60 mt-0.5 shrink-0" />
                   {f}
                 </p>
@@ -134,7 +134,7 @@ export default function ProjectExplorer({ onOpenProject }: { onOpenProject?: (id
               {/* Info */}
               <div className="p-3 flex-1 flex flex-col">
                 <p className="text-[10px] font-mono font-semibold text-zinc-200 group-hover:text-zinc-100 transition-colors truncate">{p.title}</p>
-                <p className="text-[8px] font-mono text-zinc-600 mt-0.5 truncate">{p.tagline}</p>
+                <p className="text-[8px] font-sans text-zinc-600 mt-0.5 truncate">{p.tagline}</p>
                 <div className="flex flex-wrap gap-1 mt-2 mt-auto pt-2">
                   {p.techTags.slice(0, 2).map(t => (
                     <span key={t} className="px-1.5 py-0.5 rounded text-[7px] font-mono border border-white/[0.06] text-zinc-500">

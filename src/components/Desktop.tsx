@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from 'react'
-import { FileText, Cpu, Download, Folder, Radio, X } from 'lucide-react'
+import { FileText, Cpu, Folder, Radio, X } from 'lucide-react'
 import { useStore } from '../lib/store'
 import Window from './Window'
 import DesktopIcon from './DesktopIcon'
@@ -22,7 +22,6 @@ import { useOsShortcut } from '../hooks/useKeyboard'
 const desktopIconsConfig = [
   { id: 'about', icon: FileText, label: 'About Me', color: 'cyan' as const, comp: 'about', title: 'About_Me.sys', x: 120, y: 80, w: 680, h: 500 },
   { id: 'techstack', icon: Cpu, label: 'TEACH STACK', color: 'orange' as const, comp: 'techstack', title: 'Tech_Stack.sys', x: 100, y: 120, w: 500, h: 400 },
-  { id: 'cv', icon: Download, label: 'CV (Resume)', color: 'green' as const, comp: 'system-downloader', title: 'Resume', x: 160, y: 180, w: 380, h: 340 },
   { id: 'projects', icon: Folder, label: 'Projects', color: 'fuchsia' as const, comp: 'project-explorer', title: 'Flagship_Projects', x: 120, y: 80, w: 700, h: 520 },
   { id: 'contact', icon: Radio, label: 'Contact', color: 'cyan' as const, comp: 'contact', title: 'Global Uplink', x: 200, y: 260, w: 420, h: 360 },
 ]
@@ -154,37 +153,36 @@ export default function Desktop({ onCommand }: { onCommand?: (cmd: string) => vo
     }
   }, [openWindow, notify])
 
-  const renderWindowContent = (comp: string) => {
-    switch (comp) {
-      case 'about': return <AboutContent onLog={pushLog} />
-      case 'techstack': return <TechStackContent />
-      case 'system-downloader': return <SystemDownloader onLog={pushLog} />
-      case 'project-explorer': return (
-        <ProjectExplorer onOpenProject={(id, title) => {
-          pushLog(`Opening sandbox: ${title}`)
-          if (id === 'qr-menu') openWindow('qr-menu', 'Smart QR Menu · Sandbox', 'qr-menu', 150, 100, 780, 520)
-          if (id === 'hehia') openWindow('hehia', 'بيت الشفاء · CRM Dashboard', 'hehia', 150, 100, 640, 480)
-          if (id === 'ecommerce') openWindow('ecommerce', 'E-Commerce Store — Tech Products', 'ecommerce', 80, 60, 780, 540)
-          if (id === 'crypto') openWindow('crypto', 'Crypto Tracker — Live Feed', 'crypto', 120, 80, 700, 500)
-          if (id === 'vetclinic') openWindow('vetclinic', 'VetClinic CRM — Medical Dashboard', 'vetclinic', 100, 80, 740, 520)
-          if (id === 'weather') openWindow('weather', 'Weather Vite — Dynamic Forecast', 'weather', 100, 80, 580, 460)
-        }} />
-      )
-      case 'contact': return <CommunicationHub onLog={pushLog} />
-      case 'qr-menu': return (
-        <QrMenuSandbox
-          onTransmit={() => { onCommand?.('TRANSMIT_ORDER'); pushLog('TRANSMIT_ORDER') }}
-          onLog={pushLog}
-        />
-      )
-      case 'hehia': return <BietElShifaaDashboard />
-      case 'ecommerce': return <ECommerceStore onLog={pushLog} />
-      case 'crypto': return <CryptoTracker onLog={pushLog} />
-      case 'vetclinic': return <VetClinicCRM onLog={pushLog} />
-      case 'weather': return <WeatherVite onLog={pushLog} />
-      default: return <div className="p-4 text-zinc-600 text-xs font-mono">Unknown component</div>
+  const openProject = useCallback((id: string, title: string) => {
+    pushLog(`Opening sandbox: ${title}`)
+    const projects: Record<string, { id: string; title: string; x: number; y: number; w: number; h: number }> = {
+      'qr-menu':  { id: 'qr-menu',  title: 'Smart QR Menu · Sandbox',              x: 150, y: 100, w: 780, h: 520 },
+      hehia:      { id: 'hehia',    title: 'بيت الشفاء · CRM Dashboard',            x: 150, y: 100, w: 640, h: 480 },
+      ecommerce:  { id: 'ecommerce',title: 'E-Commerce Store — Tech Products',      x: 80,  y: 60,  w: 780, h: 540 },
+      crypto:     { id: 'crypto',   title: 'Crypto Tracker — Live Feed',            x: 120, y: 80,  w: 700, h: 500 },
+      vetclinic:  { id: 'vetclinic',title: 'VetClinic CRM — Medical Dashboard',     x: 100, y: 80,  w: 740, h: 520 },
+      weather:    { id: 'weather',  title: 'Weather Vite — Dynamic Forecast',       x: 100, y: 80,  w: 580, h: 460 },
     }
+    const p = projects[id]
+    if (p) openWindow(p.id, p.title, p.id, p.x, p.y, p.w, p.h)
+  }, [pushLog, openWindow])
+
+  const windowContent: Record<string, React.ReactNode> = {
+    about: <AboutContent onLog={pushLog} />,
+    techstack: <TechStackContent />,
+    'system-downloader': <SystemDownloader onLog={pushLog} />,
+    'project-explorer': <ProjectExplorer onOpenProject={openProject} />,
+    contact: <CommunicationHub onLog={pushLog} />,
+    'qr-menu': <QrMenuSandbox onTransmit={() => { onCommand?.('TRANSMIT_ORDER'); pushLog('TRANSMIT_ORDER') }} onLog={pushLog} />,
+    hehia: <BietElShifaaDashboard />,
+    ecommerce: <ECommerceStore onLog={pushLog} />,
+    crypto: <CryptoTracker onLog={pushLog} />,
+    vetclinic: <VetClinicCRM onLog={pushLog} />,
+    weather: <WeatherVite onLog={pushLog} />,
   }
+
+  const renderWindowContent = (comp: string) =>
+    comp in windowContent ? windowContent[comp] : <div className="p-4 text-zinc-600 text-xs font-mono">Unknown component</div>
 
   return (
     <div className="flex-1 flex overflow-hidden relative">
@@ -224,7 +222,7 @@ export default function Desktop({ onCommand }: { onCommand?: (cmd: string) => vo
       >
         {/* Ambient orbs behind windows */}
         <div className="absolute top-1/4 left-1/4 w-64 h-64 rounded-full bg-cyan-500/5 blur-[100px] pointer-events-none" />
-        <div className="absolute bottom-1/3 right-1/4 w-72 h-72 rounded-full bg-indigo-500/5 blur-[100px] pointer-events-none" />
+        <div className="absolute bottom-1/3 right-1/4 w-72 h-72 rounded-full bg-fuchsia-500/5 blur-[100px] pointer-events-none" />
         <div className="absolute top-1/2 left-1/2 w-48 h-48 rounded-full bg-fuchsia-500/5 blur-[80px] pointer-events-none" />
 
         {/* Grid dots */}
@@ -263,7 +261,7 @@ export default function Desktop({ onCommand }: { onCommand?: (cmd: string) => vo
         {state.windows.filter(w => !w.minimized).length === 0 && (
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <div className="text-center">
-              <p className="text-xs font-mono text-zinc-700">Click a desktop icon to get started</p>
+              <p className="text-xs font-sans text-zinc-500">Click a desktop icon to get started</p>
               <p className="text-[10px] font-mono text-zinc-800 mt-1">Flagship_Projects → QR Menu · E-Commerce · Crypto · Weather · VetClinic · بيت الشفاء</p>
             </div>
           </div>

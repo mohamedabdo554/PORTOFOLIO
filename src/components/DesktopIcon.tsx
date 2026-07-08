@@ -50,7 +50,7 @@ const DesktopIcon = memo(function DesktopIcon({ iconId, icon: Icon, label, color
     clickTimer.current = setTimeout(() => {
       clickTimer.current = null
       triggerOpen()
-    }, 300)
+    }, 80)
   }, [triggerOpen])
 
   const handleDragStart = useCallback((e: React.DragEvent) => {

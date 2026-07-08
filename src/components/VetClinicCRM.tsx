@@ -305,7 +305,7 @@ export default function VetClinicCRM({ onLog }: { onLog?: (msg: string) => void 
                   <div className="flex items-center gap-2 mb-1">
                     <BiometricAvatar name={pet.name} type={pet.type} active={selectedPet?.id === pet.id} />
                     <div>
-                      <span className="text-[10px] font-mono font-semibold text-zinc-200">{pet.name}</span>
+                      <span className="text-[10px] font-sans font-semibold text-zinc-200">{pet.name}</span>
                       <p className="text-[8px] font-mono text-zinc-600">{pet.breed} · {pet.age}y</p>
                     </div>
                   </div>
@@ -340,7 +340,7 @@ export default function VetClinicCRM({ onLog }: { onLog?: (msg: string) => void 
                   <span className="text-[9px] font-mono text-cyan-400 uppercase tracking-wider">Medical History</span>
                 </div>
                 {selectedPet.medicalHistory.map((h, i) => (
-                  <p key={i} className="text-[10px] font-mono text-zinc-400 flex items-center gap-1">
+                  <p key={i} className="text-[10px] font-sans text-zinc-400 flex items-center gap-1">
                     <span className="w-1 h-1 rounded-full bg-cyan-400/60" /> {h}
                   </p>
                 ))}
@@ -352,7 +352,7 @@ export default function VetClinicCRM({ onLog }: { onLog?: (msg: string) => void 
                   <span className="text-[9px] font-mono text-rose-400 uppercase tracking-wider">Allergies</span>
                 </div>
                 {selectedPet.allergies.map((a, i) => (
-                  <p key={i} className="text-[10px] font-mono text-zinc-400 flex items-center gap-1">
+                  <p key={i} className="text-[10px] font-sans text-zinc-400 flex items-center gap-1">
                     <span className="w-1 h-1 rounded-full bg-rose-400/60" /> {a}
                   </p>
                 ))}

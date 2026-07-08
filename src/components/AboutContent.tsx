@@ -2,38 +2,37 @@ import { useState, useEffect, useRef } from 'react'
 import { CheckCircle, MapPin, Briefcase, Cpu, Radio, Code, ChevronRight, Globe, FileText, Star } from 'lucide-react'
 
 const bioLines = [
-  'Architecting high-performance, real-time SaaS solutions that blend complex backend logic with pixel-perfect, scalable frontend experiences.',
+  'Architecting real-time, full-stack SaaS solutions — from concurrent WebSocket systems to pixel-perfect frontend experiences.',
 ]
 
 const metrics = [
   { icon: Briefcase, label: 'Experience', value: '3+ Years', desc: 'Full-Stack Development', color: '#22d3ee' },
-  { icon: Cpu, label: 'Specialty', value: 'Real-Time Systems', desc: 'Core Stack: React, Next.js, Node.js, PostgreSQL, WebSocket API Integration.', color: '#f97316' },
-  { icon: MapPin, label: 'Location', value: 'Egypt, Earth', desc: 'Remote · Global Timezone Flexible', color: '#4ade80' },
-  { icon: Globe, label: 'Availability', value: 'Open for Offers', desc: 'Full-Time · High-End Remote Contracts', color: '#d946ef' },
+  { icon: Cpu, label: 'Specialty', value: 'Real-Time Systems', desc: 'React, Next.js, Node.js, PostgreSQL, WebSocket Integration.', color: '#f97316' },
+  { icon: MapPin, label: 'Location', value: 'Egypt', desc: 'Remote · Global Timezone Flexible', color: '#4ade80' },
+  { icon: Globe, label: 'Availability', value: 'Open for Offers', desc: 'Full-Time & Remote Contract Roles', color: '#d946ef' },
 ]
 
 const timeline = [
   {
     year: '2024',
-    title: 'Core System Architect',
-    desc: 'Led full-stack architecture for high-concurrency SaaS applications.',
-    achievements: ['Architected multi-tenant platforms', '10K concurrent connections', 'Real-time order systems'],
+    title: 'Real-Time Systems Architect',
+    desc: 'Built multi-tenant real-time platforms handling concurrent connections at scale.',
+    achievements: ['Live order-sync systems', 'Scalable WebSocket infrastructure', 'High-concurrency API design'],
   },
   {
     year: '2026',
-    title: 'Full-Stack Pioneer',
-    desc: 'Pioneering interactive system design and high-efficiency API infrastructure.',
-    achievements: ['Mohammed_OS platform', 'AI-powered terminals', 'Quantum-ready architectures'],
+    title: 'Full-Stack Platform Architect',
+    desc: 'Designed "Mohammed OS" — an interactive OS-style portfolio from scratch.',
+    achievements: ['Custom terminal + virtual file system', 'Window-manager architecture', 'Real-time sandbox demos'],
   },
 ]
 
 const highlights = [
-  '3+ Years Full-Stack Development',
-  '10K+ Concurrent Connections',
+  '3+ Years Experience',
   '20+ Production Applications',
-  '100% Client Satisfaction',
-  'Sub-50ms API Responses',
-  'Real-Time Systems Expert',
+  'Real-Time Systems (WebSockets)',
+  'Custom Window-Manager Architecture',
+  'Sub-50ms API Response Times',
 ]
 
 function useTypewriter(text: string, speed: number, delay: number) {
@@ -208,7 +207,7 @@ export default function AboutContent({ onLog }: { onLog?: (msg: string) => void 
                   <div className="w-full h-full rounded-full border border-cyan-500/15" style={{ boxShadow: '0 0 15px rgba(34,211,238,0.03)' }} />
                 </div>
                 <div className="absolute inset-0 rounded-full pointer-events-none" style={{ animation: 'sonarExpand3 4s ease-out 2s infinite' }}>
-                  <div className="w-full h-full rounded-full border border-fuchsia-400/15" style={{ boxShadow: '0 0 15px rgba(192,132,252,0.04)' }} />
+                  <div className="w-full h-full rounded-full border border-fuchsia-400/15" style={{ boxShadow: '0 0 15px rgba(217,70,239,0.04)' }} />
                 </div>
                 <div className="absolute inset-0 rounded-full pointer-events-none" style={{ animation: 'sonarExpand4 2.5s ease-out 0.8s infinite' }}>
                   <div className="w-full h-full rounded-full border border-cyan-300/10" />
@@ -236,13 +235,13 @@ export default function AboutContent({ onLog }: { onLog?: (msg: string) => void 
                   ))}
                   {[...Array(3)].map((_, i) => (
                     <div key={i+5} className="absolute w-[1.5px] h-[1.5px] rounded-full" style={{
-                      background: '#c084fc',
+                      background: '#d946ef',
                       top: `${30 + Math.sin(i * 2.3) * 30}%`,
                       left: `${30 + Math.cos(i * 2.3) * 30}%`,
                       animation: `dustDrift2 ${5 + i * 0.8}s ease-in-out ${i * 1.5}s infinite`,
                       '--dx': `${-40 + i * 12}px`,
                       '--dy': `${40 - i * 10}px`,
-                      boxShadow: '0 0 4px rgba(192,132,252,0.7)',
+                      boxShadow: '0 0 4px rgba(217,70,239,0.7)',
                     } as React.CSSProperties} />
                   ))}
                 </div>
@@ -250,7 +249,7 @@ export default function AboutContent({ onLog }: { onLog?: (msg: string) => void 
                 {/* Flare burst */}
                 <div className="absolute -inset-12 rounded-full pointer-events-none" style={{ animation: 'haloFlare 3.2s ease-in-out infinite' }}>
                   <div className="w-full h-full rounded-full" style={{
-                    background: 'radial-gradient(circle, rgba(34,211,238,0.12) 0%, rgba(56,189,248,0.06) 25%, rgba(192,132,252,0.02) 50%, transparent 70%)',
+                    background: 'radial-gradient(circle, rgba(34,211,238,0.12) 0%, rgba(34,211,238,0.06) 25%, rgba(217,70,239,0.02) 50%, transparent 70%)',
                   }} />
                 </div>
 
@@ -258,7 +257,7 @@ export default function AboutContent({ onLog }: { onLog?: (msg: string) => void 
                 <div className="absolute -inset-[26px] rounded-full" style={{
                   border: '1.5px solid transparent',
                   borderRadius: '9999px',
-                  background: 'conic-gradient(from 0deg, rgba(34,211,238,0.2), rgba(56,189,248,0.15), rgba(192,132,252,0.2), rgba(34,211,238,0.2)) border-box',
+                  background: 'conic-gradient(from 0deg, rgba(34,211,238,0.2), rgba(56,189,248,0.15), rgba(217,70,239,0.2), rgba(34,211,238,0.2)) border-box',
                   WebkitMask: 'radial-gradient(circle, transparent 77%, black 77.5%, black 80%, transparent 80.5%)',
                   mask: 'radial-gradient(circle, transparent 77%, black 77.5%, black 80%, transparent 80.5%)',
                   animation: 'rPrsm 12s linear infinite',
@@ -276,8 +275,8 @@ export default function AboutContent({ onLog }: { onLog?: (msg: string) => void 
                 {/* Ring 3 — dense sky-blue particles, CCW */}
                 <div className="absolute -inset-[11px] rounded-full rm-main pointer-events-none" style={{ animation: 'rCCW 4.5s linear infinite' }}>
                   <div className="w-full h-full rounded-full" style={{
-                    background: 'repeating-conic-gradient(from 12deg, transparent 0deg, transparent 2.5deg, rgba(56,189,248,0.8) 2.5deg, rgba(56,189,248,0.8) 4deg, transparent 4deg, transparent 20deg)',
-                    filter: 'drop-shadow(0 0 7px rgba(56,189,248,0.4))',
+                    background: 'repeating-conic-gradient(from 12deg, transparent 0deg, transparent 2.5deg, rgba(34,211,238,0.8) 2.5deg, rgba(34,211,238,0.8) 4deg, transparent 4deg, transparent 20deg)',
+                    filter: 'drop-shadow(0 0 7px rgba(34,211,238,0.4))',
                   }} />
                 </div>
 
@@ -291,7 +290,7 @@ export default function AboutContent({ onLog }: { onLog?: (msg: string) => void 
                     }}>
                       <div className="w-full h-full rounded-full" style={{
                         background: i % 2 === 0 ? '#22d3ee' : '#c084fc',
-                        boxShadow: `0 0 8px ${i % 2 === 0 ? 'rgba(34,211,238,0.9)' : 'rgba(192,132,252,0.7)'}`,
+                        boxShadow: `0 0 8px ${i % 2 === 0 ? 'rgba(34,211,238,0.9)' : 'rgba(217,70,239,0.7)'}`,
                         animation: 'corePulse 1.5s ease-in-out infinite',
                       }} />
                     </div>
@@ -309,21 +308,21 @@ export default function AboutContent({ onLog }: { onLog?: (msg: string) => void 
                 {/* Accent ring — thin fuchsia line */}
                 <div className="absolute -inset-[7px] rounded-full rm-accent pointer-events-none" style={{ animation: 'rCCW 2s linear infinite' }}>
                   <div className="w-full h-full rounded-full" style={{
-                    background: 'repeating-conic-gradient(from 0deg, transparent 0deg, transparent 9deg, rgba(192,132,252,0.7) 9deg, rgba(192,132,252,0.7) 10deg, transparent 10deg, transparent 24deg)',
-                    filter: 'drop-shadow(0 0 4px rgba(192,132,252,0.4))',
+                    background: 'repeating-conic-gradient(from 0deg, transparent 0deg, transparent 9deg, rgba(217,70,239,0.7) 9deg, rgba(217,70,239,0.7) 10deg, transparent 10deg, transparent 24deg)',
+                    filter: 'drop-shadow(0 0 4px rgba(217,70,239,0.4))',
                   }} />
                 </div>
 
                 {/* Core glow */}
                 <div className="absolute -inset-1.5 rounded-full pointer-events-none" style={{
-                  background: 'radial-gradient(circle, rgba(34,211,238,0.18) 0%, rgba(56,189,248,0.1) 35%, rgba(192,132,252,0.04) 60%, transparent 80%)',
+                  background: 'radial-gradient(circle, rgba(34,211,238,0.18) 0%, rgba(56,189,248,0.1) 35%, rgba(217,70,239,0.04) 60%, transparent 80%)',
                   animation: 'corePulse 2.2s ease-in-out infinite',
                 }} />
 
                 {/* Shimmer sweep across avatar */}
                 <div className="absolute inset-0 rounded-full overflow-hidden pointer-events-none" style={{ animation: 'shimmer 4s ease-in-out infinite' }}>
                   <div className="w-full h-full" style={{
-                    background: 'linear-gradient(110deg, transparent 30%, rgba(34,211,238,0.08) 45%, rgba(192,132,252,0.05) 50%, rgba(34,211,238,0.08) 55%, transparent 70%)',
+                    background: 'linear-gradient(110deg, transparent 30%, rgba(34,211,238,0.08) 45%, rgba(217,70,239,0.05) 50%, rgba(34,211,238,0.08) 55%, transparent 70%)',
                   }} />
                 </div>
 
@@ -388,16 +387,46 @@ export default function AboutContent({ onLog }: { onLog?: (msg: string) => void 
           <button
             onClick={handleDownload}
             disabled={downloading}
-            className="flex items-center justify-center gap-2 w-full px-3 py-2.5 md:py-2 rounded-lg font-mono bg-gradient-to-r from-cyan-600 via-indigo-600 to-cyan-700 text-white disabled:opacity-70 transition-all duration-300 hover:shadow-[0_0_25px_rgba(34,211,238,0.4)] hover:scale-[1.02] active:scale-95 text-[clamp(0.5rem,2.5vw,0.625rem)] relative overflow-hidden group"
+            className="relative w-full rounded-xl font-mono bg-[#02040a] border-0 disabled:opacity-70 transition-all duration-300 group active:scale-95 overflow-hidden"
+            style={{
+              boxShadow: '0 0 20px rgba(34,211,238,0.1), 0 0 40px rgba(74,222,128,0.05)',
+            }}
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-            {downloading ? (
-              <><span className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Decrypting...</>
-            ) : done ? (
-              <><CheckCircle className="w-3.5 h-3.5 text-green-400" /> Delivered ✓</>
-            ) : (
-              <><FileText className="w-3.5 h-3.5" /> DOWNLOAD RESUME</>
-            )}
+            {/* Animated gradient border */}
+            <div className="absolute inset-0 rounded-xl" style={{
+              padding: '1px',
+              background: 'conic-gradient(from var(--angle, 0deg), #22d3ee, #4ade80, #22d3ee, #d946ef, #22d3ee)',
+              animation: 'spinSlow 3s linear infinite',
+              WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+              WebkitMaskComposite: 'xor',
+              maskComposite: 'exclude',
+            }} />
+            {/* Inner background */}
+            <div className="relative flex items-center justify-center gap-2.5 w-full px-4 py-3 md:py-2.5 rounded-[11px] bg-gradient-to-br from-[#02040a] via-[#0a0a18] to-[#02040a] text-white transition-all duration-300 group-hover:bg-gradient-to-br group-hover:from-[#05071a] group-hover:via-[#0f0f1e] group-hover:to-[#05071a]">
+              <div className="absolute inset-0 rounded-[11px] opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{
+                background: 'radial-gradient(circle at 30% 30%, rgba(34,211,238,0.08), transparent 70%)',
+              }} />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.04] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+              {downloading ? (
+                <><span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> <span className="text-[clamp(0.5rem,2.5vw,0.625rem)] font-sans tracking-wider">Decrypting Secure Payload...</span></>
+              ) : done ? (
+                <><CheckCircle className="w-4 h-4 text-green-400" /> <span className="text-[clamp(0.5rem,2.5vw,0.625rem)] font-sans text-green-400 tracking-wider">✓ Delivered</span></>
+              ) : (
+                <><FileText className="w-4 h-4 text-cyan-400 group-hover:text-cyan-300 transition-colors relative z-10" />
+                  <span className="relative z-10 flex flex-col items-start leading-tight">
+                    <span className="text-[clamp(0.55rem,2.8vw,0.7rem)] font-bold tracking-wider bg-gradient-to-r from-cyan-300 via-green-300 to-fuchsia-300 bg-clip-text text-transparent">
+                      DOWNLOAD CV · RESUME
+                    </span>
+                    <span className="text-[7px] md:text-[8px] text-zinc-600 font-mono tracking-widest">SECURE .PDF · ENCRYPTED UPLINK</span>
+                  </span>
+                  <span className="w-6 h-6 rounded-full bg-gradient-to-br from-cyan-500/20 to-green-500/20 flex items-center justify-center group-hover:scale-110 transition-transform relative z-10">
+                    <svg className="w-3 h-3 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path d="M12 5v14m0 0l-6-6m6 6l6-6" />
+                    </svg>
+                  </span>
+                </>
+              )}
+            </div>
           </button>
 
           {downloading && (
@@ -430,7 +459,7 @@ export default function AboutContent({ onLog }: { onLog?: (msg: string) => void 
             {/* Bio */}
             <div className="space-y-1.5">
               {bioLines.map((line, i) => (
-                <p key={i} className="text-[clamp(0.55rem,2.5vw,0.75rem)] font-mono text-zinc-300 leading-relaxed">
+                <p key={i} className="text-[clamp(0.55rem,2.5vw,0.75rem)] font-sans text-zinc-300 leading-relaxed">
                   <TypingText text={line} speed={15} delay={i * 600} />
                 </p>
               ))}
@@ -449,12 +478,12 @@ export default function AboutContent({ onLog }: { onLog?: (msg: string) => void 
                     <span className="text-[8px] md:text-[9px] font-mono text-zinc-500 uppercase tracking-wider truncate">[{m.label}]</span>
                   </div>
                   <p className="text-[clamp(0.6rem,2.8vw,0.875rem)] font-mono font-bold truncate" style={{
-                    color: m.label === 'Experience' ? '#22d3ee' : '#22d3ee',
+                    color: '#22d3ee',
                     textShadow: m.label === 'Experience'
                       ? '0 0 15px rgba(34,211,238,0.8), 0 0 40px rgba(34,211,238,0.3), 0 0 80px rgba(34,211,238,0.1)'
                       : '0 0 12px rgba(34,211,238,0.5)',
                   }}>{m.value}</p>
-                  <p className="text-[8px] md:text-[10px] font-mono text-zinc-400 mt-0.5 break-words">{m.desc}</p>
+                  <p className="text-[8px] md:text-[10px] font-sans text-zinc-400 mt-0.5 break-words">{m.desc}</p>
                 </div>
               ))}
             </div>
@@ -490,9 +519,9 @@ export default function AboutContent({ onLog }: { onLog?: (msg: string) => void 
 
                     {activeTimeline === i && (
                       <div className="absolute top-full mt-2 left-1/2 -translate-x-1/2 w-44 p-2 rounded-lg border border-cyan-500/20 bg-[#02040a]/95 backdrop-blur-xl shadow-[0_0_20px_rgba(0,0,0,0.5)] z-20">
-                        <p className="text-[8px] font-mono text-cyan-400/80 mb-1.5">{t.desc}</p>
+                        <p className="text-[8px] font-sans text-cyan-400/80 mb-1.5">{t.desc}</p>
                         {t.achievements.map((a, j) => (
-                          <p key={j} className="text-[8px] font-mono text-zinc-500 flex items-center gap-1">
+                          <p key={j} className="text-[8px] font-sans text-zinc-500 flex items-center gap-1">
                             <ChevronRight className="w-2 h-2 text-cyan-500/60" />
                             {a}
                           </p>
@@ -514,7 +543,7 @@ export default function AboutContent({ onLog }: { onLog?: (msg: string) => void 
                 {highlights.map((h, i) => (
                   <div key={i} className="flex items-center gap-2">
                     <div className="w-1 h-1 rounded-full bg-cyan-400 shrink-0" />
-                    <span className="text-[10px] font-mono text-zinc-400">{h}</span>
+                    <span className="text-[10px] font-sans text-zinc-400">{h}</span>
                   </div>
                 ))}
               </div>

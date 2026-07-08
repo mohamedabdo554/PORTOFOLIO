@@ -1,4 +1,5 @@
 import { createContext, useContext, useReducer, useEffect, useRef, useCallback, useMemo, useSyncExternalStore, type ReactNode } from 'react'
+import { LS_VISITED } from './constants'
 
 export interface Win {
   id: string
@@ -20,7 +21,7 @@ export interface Notification {
 }
 
 export interface AppState {
-  phase: 'boot' | 'biometric' | 'main'
+  phase: 'boot' | 'main'
   audioOn: boolean
   stressActive: boolean
   windows: Win[]
@@ -177,7 +178,7 @@ function reducer(state: AppState, action: Action): AppState {
 
 function makeInit(): AppState {
   const persisted = loadPersisted()
-  const visited = typeof localStorage !== 'undefined' && localStorage.getItem('mos_visited') === '1'
+  const visited = typeof localStorage !== 'undefined' && localStorage.getItem(LS_VISITED) === '1'
   const base: AppState = {
     phase: visited ? 'main' : 'boot',
     audioOn: false,

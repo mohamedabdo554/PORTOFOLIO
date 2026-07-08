@@ -91,7 +91,7 @@ export default function ECommerceStore({ onLog }: { onLog?: (msg: string) => voi
                 {p.emoji}
               </div>
               <div className="p-2.5 space-y-1.5">
-                <p className="text-[10px] font-mono font-semibold text-zinc-200 truncate">{p.name}</p>
+                <p className="text-[10px] font-sans font-semibold text-zinc-200 truncate">{p.name}</p>
                 <p className="text-[9px] font-mono text-zinc-600">{p.category}</p>
                 <div className="flex flex-wrap gap-1">
                   {p.tags.map(t => (
@@ -140,7 +140,7 @@ export default function ECommerceStore({ onLog }: { onLog?: (msg: string) => voi
                   {item.product.emoji}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-[10px] font-mono text-zinc-300 truncate">{item.product.name}</p>
+                  <p className="text-[10px] font-sans text-zinc-300 truncate">{item.product.name}</p>
                   <p className="text-[9px] font-mono text-cyan-400">${item.product.price}</p>
                 </div>
                 <div className="flex items-center gap-1">

@@ -9,7 +9,6 @@ const CONNECTION_DIST = 150
 export default function MatrixGrid() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const mouseRef = useRef({ x: 0.5, y: 0.5 })
-  const visibleRef = useRef(true)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -45,7 +44,7 @@ export default function MatrixGrid() {
     }
 
     const draw = () => {
-      if (!visibleRef.current || document.hidden) { animId = requestAnimationFrame(draw); return }
+      if (document.hidden) { animId = requestAnimationFrame(draw); return }
 
       skip = !skip
       if (skip) { animId = requestAnimationFrame(draw); return }

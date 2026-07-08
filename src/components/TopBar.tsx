@@ -2,6 +2,7 @@ import { useEffect, useState, useRef, useCallback } from 'react'
 import { Volume2, VolumeX, Activity, Zap, Cpu, Radio, Gauge } from 'lucide-react'
 import { useStore } from '../lib/store'
 import NotificationCenter from './NotificationCenter'
+import { LS_CV_DOWNLOADED } from '../lib/constants'
 
 function useClock() {
   const [time, setTime] = useState('')
@@ -102,14 +103,14 @@ export default function TopBar() {
   const fps = useSmoothFps()
   const [ping, setPing] = useState(2)
   const [hologram, setHologram] = useState(false)
-  const [cvClicked, setCvClicked] = useState(() => localStorage.getItem('mos_cv_downloaded') === '1')
+  const [cvClicked, setCvClicked] = useState(() => localStorage.getItem(LS_CV_DOWNLOADED) === '1')
 
   const downloadCv = useCallback(() => {
     const a = document.createElement('a')
     a.href = '/CV.pdf'
     a.download = 'Mohamed_Abdelkarim_CV.pdf'
     a.click()
-    localStorage.setItem('mos_cv_downloaded', '1')
+    localStorage.setItem(LS_CV_DOWNLOADED, '1')
     setCvClicked(true)
     dispatch({ type: 'ADD_NOTIFICATION', msg: '📄 Downloading CV... Resume transfer initiated', notificationType: 'info' })
   }, [dispatch])
@@ -177,7 +178,7 @@ export default function TopBar() {
                 <Activity className="w-7 h-7 text-green-400" />
               </div>
               <p className="text-xs font-mono text-green-400 font-bold mb-1 tracking-wider">✓ BENCHMARK COMPLETE</p>
-              <p className="text-[10px] font-mono text-cyan-300/80 leading-relaxed max-w-xs">
+              <p className="text-[10px] font-sans text-cyan-300/80 leading-relaxed max-w-xs">
                 Mohammed's Architecture operating at 4.2GHz Core Efficiency.<br />
                 100% Scalability Confirmed.
               </p>

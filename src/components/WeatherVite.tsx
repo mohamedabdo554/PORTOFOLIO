@@ -151,7 +151,7 @@ export default function WeatherVite({ onLog }: { onLog?: (msg: string) => void }
             filter: `drop-shadow(0 0 20px ${config.glow})`,
           }} />
           <p className="text-4xl font-mono font-bold text-zinc-100">{config.temp}°C</p>
-          <p className="text-[11px] font-mono text-zinc-500 mt-1">{config.label} · Feels like {config.temp - 2}°C</p>
+          <p className="text-[11px] font-sans text-zinc-500 mt-1">{config.label} · Feels like {config.temp - 2}°C</p>
         </div>
 
         {/* 24-hour chart */}
@@ -181,7 +181,7 @@ export default function WeatherVite({ onLog }: { onLog?: (msg: string) => void }
         <div className="mt-auto px-4 py-3 border-t border-white/[0.06]">
           <div className="flex items-center gap-2 justify-center">
             <span className="w-2 h-2 rounded-full bg-green-500 animate-ping" />
-            <span className="text-[9px] font-mono text-green-400/80">
+            <span className="text-[9px] font-sans text-green-400/80">
               Booted via Vite App | Ultra High Performance / Minimal Load Time
             </span>
           </div>

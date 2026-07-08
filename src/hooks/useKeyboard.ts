@@ -1,5 +1,6 @@
 import { useEffect, useCallback } from 'react'
 import { useStoreSelector, useDispatch } from '../lib/store'
+import { EVENT_SHORTCUT } from '../lib/constants'
 
 export function useKeyboard() {
   const windows = useStoreSelector(s => s.windows)
@@ -42,7 +43,7 @@ export function useKeyboard() {
     // Alt+1-4: open desktop icons
     if (e.altKey && ['1', '2', '3', '4'].includes(e.key)) {
       // Handled by Desktop via onCommand
-      window.dispatchEvent(new CustomEvent('os-shortcut', { detail: `icon-${e.key}` }))
+      window.dispatchEvent(new CustomEvent(EVENT_SHORTCUT, { detail: `icon-${e.key}` }))
       return
     }
 

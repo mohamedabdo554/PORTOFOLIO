@@ -85,7 +85,14 @@ export default function QrMenuSandbox({
     <div className="flex h-full overflow-hidden">
       {/* Customer side */}
       <div className="flex-1 flex flex-col border-r border-white/[0.04]">
-        <div className="px-3 py-2 border-b border-white/[0.04]">
+        <div className="px-3 py-2 border-b border-white/[0.04] flex items-center gap-2">
+          <div className="w-6 h-6 rounded-full overflow-hidden border border-cyan-500/30 shrink-0">
+            <img
+              src="https://i.postimg.cc/DyFzVDHj/Screenshot-2026-07-08-084151-(1).png"
+              alt="ByteLogs"
+              className="w-full h-full object-cover"
+            />
+          </div>
           <span className="text-[9px] font-mono text-zinc-500 uppercase tracking-wider">📱 Customer View</span>
         </div>
 
@@ -98,7 +105,7 @@ export default function QrMenuSandbox({
               </svg>
             </div>
             <p className="text-sm font-mono text-green-400 font-bold">Order Received!</p>
-            <p className="text-[10px] font-mono text-zinc-500 mt-1">Kitchen is preparing your meal</p>
+            <p className="text-[10px] font-sans text-zinc-500 mt-1">Kitchen is preparing your meal</p>
             <button
               onClick={() => setSuccessFlash(false)}
               className="mt-4 px-4 py-1.5 text-[10px] font-mono rounded bg-zinc-800 text-zinc-400 hover:text-zinc-300 transition-colors"
@@ -121,7 +128,7 @@ export default function QrMenuSandbox({
           {menu.map(item => (
             <div key={item.id} className="flex items-center justify-between px-2 py-1.5 rounded bg-white/[0.02] border border-white/[0.04]">
               <div className="min-w-0">
-                <p className="text-[10px] font-mono text-zinc-300 truncate">{item.name}</p>
+                <p className="text-[10px] font-sans text-zinc-300 truncate">{item.name}</p>
                 <p className="text-[9px] font-mono text-zinc-600">{item.category} · ${item.price.toFixed(2)}</p>
               </div>
               <div className="flex items-center gap-1.5 shrink-0">
@@ -164,8 +171,8 @@ export default function QrMenuSandbox({
         {kitchenOrders.length === 0 ? (
           <div className="flex-1 flex items-center justify-center">
             <div className="text-center">
-              <p className="text-[10px] font-mono text-zinc-700">Awaiting incoming orders...</p>
-              <p className="text-[9px] font-mono text-zinc-800 mt-1">Use customer panel to place an order</p>
+              <p className="text-[10px] font-sans text-zinc-500">Awaiting incoming orders...</p>
+              <p className="text-[9px] font-sans text-zinc-600 mt-1">Use customer panel to place an order</p>
             </div>
           </div>
         ) : (

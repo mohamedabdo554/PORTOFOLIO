@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
 import BootScreen from './BootScreen'
-import BiometricScanner from './BiometricScanner'
+
 import MatrixGrid from './MatrixGrid'
 import CodeRain from './CodeRain'
 import TopBar from './TopBar'
@@ -11,6 +11,7 @@ import { StoreProvider, useStoreSelector, useDispatch } from '../lib/store'
 import { useAudio, startHum, stopHum } from './AudioManager'
 import type { SoundType } from './AudioManager'
 import { useKeyboard } from '../hooks/useKeyboard'
+import { LS_VISITED, SS_BOOT_LOGGED, SS_BOOT_TIME } from '../lib/constants'
 
 function CyberPortfolioInner() {
   const phase = useStoreSelector(s => s.phase)
@@ -27,7 +28,7 @@ function CyberPortfolioInner() {
 
   // Mark boot time for uptime command
   useEffect(() => {
-    sessionStorage.setItem('mos_boot_time', String(Date.now()))
+    sessionStorage.setItem(SS_BOOT_TIME, String(Date.now()))
   }, [])
 
   // Natural decay for cpu/ram metrics
@@ -80,9 +81,9 @@ function CyberPortfolioInner() {
   // Boot log sequence on first main phase entry
   useEffect(() => {
     if (phase !== 'main') return
-    localStorage.setItem('mos_visited', '1')
-    if (sessionStorage.getItem('mos_boot_logged')) return
-    sessionStorage.setItem('mos_boot_logged', '1')
+    localStorage.setItem(LS_VISITED, '1')
+    if (sessionStorage.getItem(SS_BOOT_LOGGED)) return
+    sessionStorage.setItem(SS_BOOT_LOGGED, '1')
     const msgs = [
       'SYS: Power-on self-test passed (0.34s)',
       'KERNEL: Loading mos-kernel v3.0.0... OK',
@@ -241,11 +242,7 @@ function CyberPortfolioInner() {
   }, [play, dispatch, showError])
 
   if (phase === 'boot') {
-    return <BootScreen onComplete={() => { play('powerup'); dispatch({ type: 'SET_PHASE', phase: 'biometric' }) }} />
-  }
-
-  if (phase === 'biometric') {
-    return <BiometricScanner onComplete={() => { play('success'); dispatch({ type: 'SET_PHASE', phase: 'main' }) }} />
+    return <BootScreen onComplete={() => { play('powerup'); dispatch({ type: 'SET_PHASE', phase: 'main' }) }} />
   }
 
   return (
@@ -350,6 +347,36 @@ function CyberPortfolioInner() {
           10% { opacity: 1; transform: scale(1) translateY(0); }
           70% { opacity: 1; transform: scale(1) translateY(0); }
           100% { opacity: 0; transform: scale(0.9) translateY(-10px); }
+        }
+        /* ── Window keyframes (shared across all Window instances) ── */
+        @keyframes throwEntrance {
+          0% { transform: translate3d(var(--ox,0), var(--oy,0), 0) scale(0.2) rotate(-15deg); opacity: 0; -webkit-backdrop-filter: blur(50px); backdrop-filter: blur(50px); box-shadow: 0 0 0px rgba(34,211,238,0); }
+          12% { -webkit-backdrop-filter: blur(50px); backdrop-filter: blur(50px); }
+          18% { -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); }
+          50% { transform: translate3d(0,0,0) scale(1.08) rotate(1.5deg); opacity: 1; -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); box-shadow: 0 0 100px rgba(34,211,238,0.22), 0 0 200px rgba(0,0,0,0.5); }
+          72% { transform: translate3d(0,0,0) scale(0.97) rotate(-0.4deg); box-shadow: 0 0 40px rgba(34,211,238,0.08), 0 0 80px rgba(0,0,0,0.55); }
+          88% { transform: translate3d(0,0,0) scale(1.01) rotate(0.15deg); }
+          100% { transform: translate3d(0,0,0) scale(1) rotate(0deg); opacity: 1; -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); box-shadow: 0 0 60px rgba(0,0,0,0.6); }
+        }
+        @keyframes suckBack {
+          0% { transform: translate3d(0,0,0) scale(1) rotate(0deg); opacity: 1; -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); box-shadow: 0 0 60px rgba(0,0,0,0.6); }
+          100% { transform: translate3d(var(--ox,0), var(--oy,0), 0) scale(0.2) rotate(15deg); opacity: 0; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); box-shadow: 0 0 0px rgba(34,211,238,0); }
+        }
+        @keyframes slideDown {
+          0% { opacity: 0; transform: translateY(-6px); }
+          100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes riseUp {
+          0% { opacity: 0; transform: translateY(10px); }
+          100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes shatterFly {
+          0% { transform: translate(0, 0) scale(1); opacity: 1; }
+          100% { transform: translate(var(--px), var(--py)) scale(0.2); opacity: 0; }
+        }
+        @keyframes fadeOut {
+          0% { opacity: 1; }
+          100% { opacity: 0; }
         }
       `}</style>
     </div>

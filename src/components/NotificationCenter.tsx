@@ -72,8 +72,8 @@ export default function NotificationCenter() {
                     <Activity className="w-3 h-3" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-[10px] font-mono text-zinc-400 leading-tight">{n.msg}</p>
-                    <p className="text-[8px] font-mono text-zinc-700 mt-0.5">{new Date(n.ts).toLocaleTimeString()}</p>
+                    <p className="text-[10px] font-sans text-zinc-400 leading-tight">{n.msg}</p>
+                    <p className="text-[8px] font-mono text-zinc-600 mt-0.5">{new Date(n.ts).toLocaleTimeString()}</p>
                   </div>
                   <button
                     onClick={() => dispatch({ type: 'DISMISS_NOTIFICATION', id: n.id })}

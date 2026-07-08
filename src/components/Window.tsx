@@ -37,6 +37,7 @@ const Window = memo(function Window({
   const [shatterParticles, setShatterParticles] = useState<{id: number; px: number; py: number; size: number; delay: number}[]>([])
   const prevRef = useRef({ x: initialX, y: initialY, w: width, h: height })
   const dragRef = useRef({ startX: 0, startY: 0, origX: 0, origY: 0 })
+  const rafRef = useRef<number>(0)
   const resizeRef = useRef({ startX: 0, startY: 0, origW: 0, origH: 0 })
   const posRef = useRef(pos)
   const sizeRef = useRef(size)
@@ -148,17 +149,24 @@ const Window = memo(function Window({
 
   useEffect(() => {
     if (!dragging && !resizing) return
-    const handleMouseMove = (e: MouseEvent) => {
+    const latestMouse = { x: 0, y: 0 }
+    const tick = () => {
+      rafRef.current = 0
       if (dragging) {
-        const nx = dragRef.current.origX + (e.clientX - dragRef.current.startX)
-        const ny = dragRef.current.origY + (e.clientY - dragRef.current.startY)
+        const nx = dragRef.current.origX + (latestMouse.x - dragRef.current.startX)
+        const ny = dragRef.current.origY + (latestMouse.y - dragRef.current.startY)
         setPos({ x: nx, y: ny })
       }
       if (resizing) {
-        const nw = Math.max(300, resizeRef.current.origW + (e.clientX - resizeRef.current.startX))
-        const nh = Math.max(200, resizeRef.current.origH + (e.clientY - resizeRef.current.startY))
+        const nw = Math.max(300, resizeRef.current.origW + (latestMouse.x - resizeRef.current.startX))
+        const nh = Math.max(200, resizeRef.current.origH + (latestMouse.y - resizeRef.current.startY))
         setSize({ w: nw, h: nh })
       }
+    }
+    const handleMouseMove = (e: MouseEvent) => {
+      latestMouse.x = e.clientX
+      latestMouse.y = e.clientY
+      if (!rafRef.current) rafRef.current = requestAnimationFrame(tick)
     }
     const handleMouseUp = () => {
       const p = posRef.current
@@ -210,78 +218,6 @@ const Window = memo(function Window({
 
   return (
     <>
-      <style>{`
-        @keyframes throwEntrance {
-          0% {
-            transform: translate3d(var(--ox,0), var(--oy,0), 0) scale(0.2) rotate(-15deg);
-            opacity: 0;
-            -webkit-backdrop-filter: blur(50px);
-            backdrop-filter: blur(50px);
-            box-shadow: 0 0 0px rgba(34,211,238,0);
-          }
-          12% {
-            -webkit-backdrop-filter: blur(50px);
-            backdrop-filter: blur(50px);
-          }
-          18% {
-            -webkit-backdrop-filter: blur(15px);
-            backdrop-filter: blur(15px);
-          }
-          50% {
-            transform: translate3d(0,0,0) scale(1.08) rotate(1.5deg);
-            opacity: 1;
-            -webkit-backdrop-filter: blur(15px);
-            backdrop-filter: blur(15px);
-            box-shadow: 0 0 100px rgba(34,211,238,0.22), 0 0 200px rgba(0,0,0,0.5);
-          }
-          72% {
-            transform: translate3d(0,0,0) scale(0.97) rotate(-0.4deg);
-            box-shadow: 0 0 40px rgba(34,211,238,0.08), 0 0 80px rgba(0,0,0,0.55);
-          }
-          88% {
-            transform: translate3d(0,0,0) scale(1.01) rotate(0.15deg);
-          }
-          100% {
-            transform: translate3d(0,0,0) scale(1) rotate(0deg);
-            opacity: 1;
-            -webkit-backdrop-filter: blur(15px);
-            backdrop-filter: blur(15px);
-            box-shadow: 0 0 60px rgba(0,0,0,0.6);
-          }
-        }
-        @keyframes suckBack {
-          0% {
-            transform: translate3d(0,0,0) scale(1) rotate(0deg);
-            opacity: 1;
-            -webkit-backdrop-filter: blur(15px);
-            backdrop-filter: blur(15px);
-            box-shadow: 0 0 60px rgba(0,0,0,0.6);
-          }
-          100% {
-            transform: translate3d(var(--ox,0), var(--oy,0), 0) scale(0.2) rotate(15deg);
-            opacity: 0;
-            -webkit-backdrop-filter: blur(5px);
-            backdrop-filter: blur(5px);
-            box-shadow: 0 0 0px rgba(34,211,238,0);
-          }
-        }
-        @keyframes slideDown {
-          0% { opacity: 0; transform: translateY(-6px); }
-          100% { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes riseUp {
-          0% { opacity: 0; transform: translateY(10px); }
-          100% { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes shatterFly {
-          0% { transform: translate(0, 0) scale(1); opacity: 1; }
-          100% { transform: translate(var(--px), var(--py)) scale(0.2); opacity: 0; }
-        }
-        @keyframes fadeOut {
-          0% { opacity: 1; }
-          100% { opacity: 0; }
-        }
-      `}</style>
       <div
         ref={containerRef}
         className={`absolute shadow-2xl overflow-hidden ${edgeStyle} transform-gpu will-change-transform ${closing ? 'pointer-events-none' : ''}`}
@@ -302,6 +238,7 @@ const Window = memo(function Window({
           backdropFilter: 'blur(15px)',
           WebkitBackdropFilter: 'blur(15px)',
           background: 'rgba(2,4,10,0.6)',
+          contain: dragging || resizing ? 'strict' : undefined,
         } as React.CSSProperties}
         onMouseDown={() => onFocus(id)}
       >

@@ -4,6 +4,7 @@ import type { TerminalCmd } from '../types'
 import { useStore } from '../lib/store'
 import * as vfs from '../lib/filesystem'
 import { useTypewriter } from '../hooks/useTypewriter'
+import { SS_BOOT_TIME, EVENT_TERMINAL_INPUT } from '../lib/constants'
 
 export interface AITerminalHandle {
   pushSystemLog: (msg: string) => void
@@ -332,7 +333,7 @@ into high-performance web and mobile applications.
 
       if (lower === 'uptime') {
         // approximate uptime from boot
-        const bootKey = sessionStorage.getItem('mos_boot_time')
+        const bootKey = sessionStorage.getItem(SS_BOOT_TIME)
         if (bootKey) {
           const elapsed = Math.floor((Date.now() - parseInt(bootKey)) / 1000)
           const h = Math.floor(elapsed / 3600)
@@ -560,7 +561,7 @@ into high-performance web and mobile applications.
           <input
             ref={inputRef}
             value={input}
-            onChange={(e) => { setInput(e.target.value); setSuggestions([]); window.dispatchEvent(new Event('terminal:input')) }}
+            onChange={(e) => { setInput(e.target.value); setSuggestions([]); window.dispatchEvent(new Event(EVENT_TERMINAL_INPUT)) }}
             onKeyDown={handleKeyDown}
             autoFocus
             className="flex-1 bg-transparent border-none outline-none text-[10px] font-mono text-green-300 placeholder-green-800"

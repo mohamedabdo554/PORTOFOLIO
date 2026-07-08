@@ -30,10 +30,16 @@ export default function ProjectsFolder({ onOpenProject }: ProjectsFolderProps) {
       {projects.map((p) => {
         const Icon = p.icon
         return (
-          <div key={p.id} className="group/card rounded-xl overflow-hidden transition-all duration-300" style={{ border: `1px solid ${p.border}0.08)`, background: `${p.border}0.02)` }}>
+          <div key={p.id} className="group/card rounded-xl overflow-hidden transition-all duration-300 relative" style={{ border: `1px solid ${p.border}0.08)`, background: `${p.border}0.02)` }}>
+            {p.id === 'qr-menu' && (
+              <div className="absolute inset-0 opacity-[0.35] group-hover/card:opacity-[0.5] transition-opacity duration-500">
+                <img src="/images/qr-menu-bg.png" alt="" className="w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#02040a] via-[#02040a]/70 to-transparent" />
+              </div>
+            )}
             <button
               onClick={() => onOpenProject(p.id)}
-              className="flex items-center gap-3 w-full p-3 text-left transition-all duration-300"
+              className="relative z-10 flex items-center gap-3 w-full p-3 text-left transition-all duration-300"
               style={{ background: 'transparent' }}
               onMouseEnter={e => { (e.currentTarget.parentElement as HTMLDivElement).style.borderColor = `${p.border}0.3)`; (e.currentTarget.parentElement as HTMLDivElement).style.boxShadow = `0 0 30px ${p.border}0.06)` }}
               onMouseLeave={e => { (e.currentTarget.parentElement as HTMLDivElement).style.borderColor = `${p.border}0.08)`; (e.currentTarget.parentElement as HTMLDivElement).style.boxShadow = 'none' }}
@@ -43,7 +49,7 @@ export default function ProjectsFolder({ onOpenProject }: ProjectsFolderProps) {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-[12px] font-mono font-bold tracking-wide truncate transition-colors duration-300" style={{ color: '#e4e4e7' }}>{p.label}</p>
-                <p className="text-[9px] font-mono mt-0.5 truncate" style={{ color: `${p.border}0.5)` }}>{p.desc}</p>
+                <p className="text-[9px] font-sans mt-0.5 truncate" style={{ color: `${p.border}0.5)` }}>{p.desc}</p>
               </div>
               <div className="w-5 h-5 rounded-full flex items-center justify-center opacity-0 group-hover/card:opacity-100 transition-all duration-300 shrink-0" style={{ border: `1px solid ${p.border}0.3)` }}>
                 <span className="text-[10px]" style={{ color: p.hex }}>→</span>
@@ -53,7 +59,7 @@ export default function ProjectsFolder({ onOpenProject }: ProjectsFolderProps) {
               href={p.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-3 py-1.5 text-[9px] font-mono transition-all duration-300"
+              className="relative z-10 flex items-center gap-1.5 px-3 py-1.5 text-[9px] font-mono transition-all duration-300"
               style={{ borderTop: `1px solid ${p.border}0.06)`, color: `${p.border}0.4)` }}
               onMouseEnter={e => { e.currentTarget.style.color = p.hex; e.currentTarget.style.background = `${p.border}0.03)` }}
               onMouseLeave={e => { e.currentTarget.style.color = `${p.border}0.4)`; e.currentTarget.style.background = 'transparent' }}

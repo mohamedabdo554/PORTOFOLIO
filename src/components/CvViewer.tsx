@@ -81,7 +81,7 @@ export default function CvViewer({ onLog }: { onLog?: (msg: string) => void }) {
             { icon: Briefcase, text: 'Expert: React, Node.js, Laravel, Rust' },
             { icon: Calendar, text: '10K+ concurrent requests · sub-5ms latency' },
           ].map(item => (
-            <div key={item.text} className="flex items-center gap-2 text-[10px] font-mono text-zinc-400">
+            <div key={item.text} className="flex items-center gap-2 text-[10px] font-sans text-zinc-400">
               <item.icon className="w-3 h-3 text-orange-400 shrink-0" />
               <span>{item.text}</span>
             </div>

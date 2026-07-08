@@ -110,9 +110,9 @@ export default function HyperCall({ onCommand }: { onCommand?: (cmd: string) => 
         <div className="mt-3 p-3 rounded-lg border border-green-500/20 bg-green-500/[0.03] text-[10px] font-mono leading-relaxed animate-in" style={{ animation: 'fadeIn 0.4s ease-out' }}>
           <span className="text-green-400">[SECURE UPLINK ESTABLISHED]</span>
           <br />
-          <span className="text-zinc-500">Message encrypted and routed directly to Mohammed's terminal.</span>
+          <span className="text-zinc-400 font-sans">Message encrypted and routed directly to Mohammed's terminal.</span>
           <br />
-          <span className="text-zinc-600">Est. response queue: 12 minutes</span>
+          <span className="text-zinc-600 font-sans">Est. response queue: 12 minutes</span>
         </div>
       )}
 

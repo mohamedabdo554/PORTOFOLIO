@@ -87,7 +87,7 @@ function SkillBarRow({ skill, barColor }: { skill: SkillBar; barColor: string })
       </div>
       {/* Tooltip */}
       {hovered && (
-        <div className="absolute -top-8 left-0 z-20 px-2 py-1 rounded bg-zinc-900 border border-white/[0.08] text-[9px] font-mono text-zinc-400 whitespace-nowrap shadow-lg animate-in" style={{ animation: 'tooltipIn 0.15s ease-out' }}>
+        <div className="absolute -top-8 left-0 z-20 px-2 py-1 rounded bg-zinc-900 border border-white/[0.08] text-[9px] font-sans text-zinc-400 whitespace-nowrap shadow-lg animate-in" style={{ animation: 'tooltipIn 0.15s ease-out' }}>
           {skill.sub}
         </div>
       )}

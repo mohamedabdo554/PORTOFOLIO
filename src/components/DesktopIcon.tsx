@@ -64,12 +64,13 @@ const DesktopIcon = memo(function DesktopIcon({ iconId, icon: Icon, label, color
       data-icon-id={iconId}
       onClick={handleClick}
       onDragStart={handleDragStart}
-      draggable
+      draggable={false}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onTouchStart={() => setHovered(true)}
       onTouchEnd={() => setTimeout(() => setHovered(false), 1500)}
       className="relative flex flex-col items-center gap-1.5 md:gap-2 p-1.5 md:p-2.5 w-full group text-center active:scale-95"
+      style={{ touchAction: 'manipulation' }}
     >
       {/* Glitch overlay on hover */}
       {hovered && (

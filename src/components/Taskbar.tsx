@@ -1,6 +1,6 @@
 import { useState, memo } from 'react'
 import { useStoreSelector, useDispatch } from '../lib/store'
-import { FileText, Folder, Radio, Terminal, Cpu, Download, Grid3X3, X } from 'lucide-react'
+import { FileText, Folder, Radio, Cpu, Download, Grid3X3, X } from 'lucide-react'
 
 const taskIcons = [
   { id: 'start', icon: Grid3X3, label: 'START' },
@@ -12,7 +12,6 @@ const taskIcons = [
 const startApps = [
   { id: 'techstack', icon: Cpu, label: 'TEACH STACK', color: 'orange', comp: 'techstack', title: 'Tech_Stack.sys', x: 20, y: 40, w: 380, h: 340 },
   { id: 'cv', icon: Download, label: 'CV (Resume)', color: 'green', comp: 'system-downloader', title: 'Resume', x: 20, y: 40, w: 380, h: 340 },
-  { id: 'terminal', icon: Terminal, label: 'Terminal', color: 'cyan', action: 'terminal' as const },
 ]
 
 interface StartApp {
@@ -26,19 +25,15 @@ interface StartApp {
   y?: number
   w?: number
   h?: number
-  action?: 'terminal'
 }
 
 const Taskbar = memo(function Taskbar() {
   const windows = useStoreSelector(s => s.windows)
-  const terminalOpen = useStoreSelector(s => s.terminalOpen)
   const dispatch = useDispatch()
   const [startOpen, setStartOpen] = useState(false)
 
   const openApp = (app: StartApp) => {
-    if (app.action === 'terminal') {
-      dispatch({ type: 'SET_TERMINAL_OPEN', v: !terminalOpen })
-    } else if (app.comp) {
+    if (app.comp) {
       const vw = window.innerWidth
       const vh = window.innerHeight
       dispatch({

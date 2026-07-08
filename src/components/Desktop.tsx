@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from 'react'
-import { FileText, Cpu, Folder, Radio, X } from 'lucide-react'
+import { FileText, Cpu, Folder, Radio } from 'lucide-react'
 import { useStore } from '../lib/store'
 import Window from './Window'
 import DesktopIcon from './DesktopIcon'
@@ -14,9 +14,7 @@ import ECommerceStore from './ECommerceStore'
 import CryptoTracker from './CryptoTracker'
 import VetClinicCRM from './VetClinicCRM'
 import WeatherVite from './WeatherVite'
-import AITerminal from './AITerminal'
 import ContextMenu from './ContextMenu'
-import type { AITerminalHandle } from './AITerminal'
 import { useOsShortcut } from '../hooks/useKeyboard'
 
 const desktopIconsConfig = [
@@ -35,17 +33,13 @@ function getIconOrigin(iconId: string): { ox: number; oy: number } | null {
 
 export default function Desktop({ onCommand }: { onCommand?: (cmd: string) => void }) {
   const { state, dispatch } = useStore()
-  const terminalRef = useRef<AITerminalHandle>(null)
   const sidebarRef = useRef<HTMLDivElement>(null)
-  const terminalPanelRef = useRef<HTMLDivElement>(null)
   const resizeSidebar = useRef(false)
-  const resizeTerminal = useRef(false)
   const [ctxMenu, setCtxMenu] = useState<{ x: number; y: number } | null>(null)
   const windowOrigins = useRef<Map<string, { ox: number; oy: number }>>(new Map())
 
   const pushLog = useCallback((msg: string) => {
     dispatch({ type: 'PUSH_TERMINAL_LOG', msg })
-    terminalRef.current?.pushSystemLog(msg)
   }, [dispatch])
 
   const notify = useCallback((msg: string, notificationType: 'info' | 'success' | 'alert' = 'info') => {
@@ -116,11 +110,8 @@ export default function Desktop({ onCommand }: { onCommand?: (cmd: string) => vo
       if (resizeSidebar.current) {
         dispatch({ type: 'SET_SIDEBAR_WIDTH', w: e.clientX })
       }
-      if (resizeTerminal.current && terminalPanelRef.current) {
-        dispatch({ type: 'SET_TERMINAL_WIDTH', w: window.innerWidth - e.clientX })
-      }
     }
-    const handleMouseUp = () => { resizeSidebar.current = false; resizeTerminal.current = false }
+    const handleMouseUp = () => { resizeSidebar.current = false }
     document.addEventListener('mousemove', handleMouseMove)
     document.addEventListener('mouseup', handleMouseUp)
     return () => { document.removeEventListener('mousemove', handleMouseMove); document.removeEventListener('mouseup', handleMouseUp) }
@@ -287,30 +278,6 @@ export default function Desktop({ onCommand }: { onCommand?: (cmd: string) => vo
             ]}
           />
         )}
-      </div>
-
-      {/* Terminal panel — right (resizable on desktop, fullscreen on mobile) */}
-      <div
-        ref={terminalPanelRef}
-        className={`border-l border-white/[0.04] transition-all duration-300 overflow-hidden shrink-0 relative ${
-          state.terminalOpen ? '' : 'w-0'
-        } md:relative md:w-auto fixed inset-0 z-50 md:z-auto`}
-        style={{ width: state.terminalOpen ? (window.innerWidth < 768 ? '100%' : state.terminalWidth) : 0 }}
-      >
-        <div
-          className="hidden md:block absolute left-0 top-0 bottom-0 w-1 cursor-col-resize hover:bg-cyan-500/30 transition-colors z-10"
-          onMouseDown={() => { resizeTerminal.current = true }}
-        />
-        <div className="w-full h-full flex flex-col bg-[#02040a] md:bg-black/30" style={{ width: state.terminalWidth }}>
-          {/* Mobile close button */}
-          <button
-            className="md:hidden absolute top-2 right-2 z-10 p-1 rounded bg-white/[0.04] text-zinc-400 hover:text-zinc-200 transition-colors"
-            onClick={() => dispatch({ type: 'SET_TERMINAL_OPEN', v: false })}
-          >
-            <X className="w-4 h-4" />
-          </button>
-          <AITerminal ref={terminalRef} onCommand={onCommand} onSystemLog={pushLog} />
-        </div>
       </div>
     </div>
   )
